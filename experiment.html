@@ -8,1008 +8,837 @@
 <title>Vernier Callipers | PHYSICS LAB LK</title>
 
 <style>
-:root{
+:root {
   --bg:#07111f;
-  --panel:#102138;
-  --line:#29445f;
-  --blue:#55b7ff;
+  --panel:#101e30;
+  --panel2:#14253a;
+  --line:#263b53;
   --text:#edf5ff;
-  --muted:#a7bad0;
-  --green:#65d6a1;
+  --muted:#9db0c6;
+  --blue:#42a5ff;
+  --cyan:#56e0dc;
+  --gold:#ffc66d;
 }
-*{box-sizing:border-box}
-body{
+* {box-sizing:border-box}
+body {
   margin:0;
-  min-height:100vh;
-  background:radial-gradient(ellipse at top,#1a3b5b,var(--bg) 65%);
+  background:var(--bg);
   color:var(--text);
-  font-family:Arial,"Noto Sans Sinhala",sans-serif;
+  font-family:Arial,sans-serif;
 }
-button,select,input{font:inherit}
-.topbar{
-  padding:15px 4%;
+button,select,input {font:inherit}
+.topbar {
+  min-height:64px;
   display:flex;
-  justify-content:space-between;
   align-items:center;
-  background:#0b192b;
+  justify-content:space-between;
+  gap:12px;
+  padding:12px 18px;
   border-bottom:1px solid var(--line);
+  background:#091625;
 }
-.brand{
-  color:var(--blue);
-  font-weight:900;
-  letter-spacing:1.2px;
-}
-.btn,.back{
-  border:1px solid #315273;
-  border-radius:10px;
-  background:#142b45;
-  color:var(--text);
-  padding:10px 15px;
-  min-height:42px;
-  cursor:pointer;
-  text-decoration:none;
-}
-.btn.primary{
-  background:linear-gradient(135deg,#1684d0,#07528e);
-  border-color:#4da9e9;
-}
-main{
-  width:min(1150px,94%);
-  margin:24px auto 42px;
-}
-.panel{
-  background:linear-gradient(145deg,#12243a,#0d1b2e);
+.brand {font-weight:800;letter-spacing:1.5px}
+.brand span {color:var(--blue)}
+.top-actions {display:flex;gap:8px}
+.btn {
   border:1px solid var(--line);
-  border-radius:17px;
-  padding:20px;
-  margin-bottom:17px;
-  box-shadow:0 12px 30px #0002;
+  background:var(--panel2);
+  color:var(--text);
+  border-radius:9px;
+  padding:9px 13px;
+  cursor:pointer;
 }
-.back{display:inline-flex;margin-bottom:16px}
-.kicker{
-  color:var(--blue);
-  font-size:11px;
-  font-weight:bold;
-  letter-spacing:1.5px;
+.btn.primary {
+  background:var(--blue);
+  border-color:var(--blue);
+  color:#061322;
+  font-weight:700;
 }
-h1{font-size:clamp(24px,4vw,35px);margin:9px 0}
-h2{font-size:19px;margin:0}
-.muted{color:var(--muted);line-height:1.7}
-.lab-panel{padding:0;overflow:hidden}
-.lab-head{
-  padding:19px 21px;
+main {
+  width:min(1200px,100%);
+  margin:auto;
+  padding:20px 14px 30px;
+}
+.heading {
   display:flex;
   justify-content:space-between;
   align-items:center;
+  gap:12px;
   flex-wrap:wrap;
-  gap:10px;
+  margin-bottom:16px;
 }
-.status{
-  color:var(--green);
-  font-size:12px;
-  font-weight:bold;
+h1 {font-size:clamp(22px,4vw,30px);margin:0 0 6px}
+.sub {color:var(--muted);font-size:14px}
+.lab-layout {
+  display:grid;
+  grid-template-columns:minmax(0,1.7fr) minmax(270px,1fr);
+  gap:14px;
 }
-#sceneWrap{
-  position:relative;
-  height:clamp(300px,55vw,540px);
-  background:radial-gradient(ellipse at center,#193652,#071525 75%);
-  border-top:1px solid var(--line);
-  border-bottom:1px solid var(--line);
+.panel {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:15px;
   overflow:hidden;
 }
-#scene{
+.panel-head {
+  padding:14px 16px;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.panel-head strong {font-size:15px}
+.status {font-size:12px;color:var(--cyan)}
+#sceneWrap {
+  width:100%;
+  height:430px;
+  min-height:300px;
+  position:relative;
+  background:radial-gradient(ellipse at center,#1a3048,#091522 75%);
+  overflow:hidden;
+  touch-action:none;
+}
+#sceneWrap canvas {
   display:block;
   width:100%;
   height:100%;
-  touch-action:none;
-  cursor:grab;
 }
-#scene:active{cursor:grabbing}
-.scene-label{
+#loading {
   position:absolute;
-  left:14px;
-  top:12px;
-  color:#9ed7ff;
-  font-size:11px;
-  letter-spacing:1px;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:20px;
+  color:var(--muted);
   pointer-events:none;
 }
-.drag-hint{
-  text-align:center;
-  color:#9db7d2;
-  font-size:12px;
-  padding:11px;
-}
-.controls{
-  padding:18px;
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:14px;
-}
-.control{min-width:0}
-.control label{
-  display:block;
+.scene-help {
+  padding:10px 14px;
   color:var(--muted);
   font-size:12px;
+  border-top:1px solid var(--line);
+}
+.controls {padding:15px}
+.control {margin-bottom:17px}
+.control label {
+  display:block;
+  color:var(--muted);
+  font-size:13px;
   margin-bottom:8px;
 }
-.control select{
+select {
   width:100%;
-  min-height:44px;
-  padding:9px;
-  border:1px solid #35506e;
+  padding:11px;
   border-radius:9px;
-  background:#09182a;
-  color:white;
-}
-.control input{
-  width:100%;
-  accent-color:var(--blue);
-}
-.range-value{
-  color:var(--blue);
-  font-size:13px;
-  margin-top:5px;
-}
-.readings{
-  padding:0 18px 18px;
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:10px;
-}
-.reading{
-  background:#09182a;
+  background:#091727;
   border:1px solid var(--line);
-  border-radius:11px;
-  padding:13px;
+  color:var(--text);
 }
-.reading small{color:var(--muted);font-size:11px}
-.reading strong{
-  display:block;
-  color:var(--blue);
-  font-size:clamp(16px,2.5vw,22px);
+input[type=range] {width:100%;accent-color:var(--blue)}
+.range-row {
+  display:flex;
+  justify-content:space-between;
+  font-size:12px;
+  color:var(--muted);
+}
+.reading {
+  background:#081725;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:14px;
   margin-top:8px;
 }
-.explain{
-  padding:0 18px 18px;
+.reading-title {font-size:12px;color:var(--muted)}
+.reading-value {
+  font-size:30px;
+  font-weight:800;
+  color:var(--cyan);
+  margin:5px 0;
+}
+.reading-detail {
   color:var(--muted);
-  font-size:13px;
-  line-height:1.8;
-}
-.info-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
-}
-.info-card{
-  background:#0a192b;
-  border:1px solid var(--line);
-  border-radius:11px;
-  padding:14px;
-}
-.info-card h3{color:var(--blue);font-size:14px}
-.info-card p{color:var(--muted);font-size:13px;line-height:1.8}
-footer{
-  text-align:center;
-  padding:27px 12px;
-  border-top:1px solid var(--line);
-  color:#8298b2;
   font-size:12px;
-  line-height:2;
+  line-height:1.7;
 }
-footer strong{color:var(--blue)}
-.error{
-  padding:20px;
-  color:#ffb5b5;
+.info-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  margin-top:14px;
+}
+.info-box {
+  background:var(--panel2);
+  border:1px solid var(--line);
+  padding:12px;
+  border-radius:10px;
+}
+.info-box small {color:var(--muted);display:block;margin-bottom:5px}
+.info-box strong {font-size:14px}
+.method {
+  margin-top:14px;
+  padding:15px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:12px;
+  line-height:1.7;
+}
+.method h3 {margin:0 0 8px;font-size:16px}
+.method p {margin:0;color:#c2d0df;font-size:14px}
+footer {
   text-align:center;
+  padding:22px 12px;
+  color:var(--muted);
+  font-size:12px;
+  border-top:1px solid var(--line);
 }
-@media(max-width:700px){
-  .controls{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .readings{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:800px) {
+  .lab-layout {grid-template-columns:1fr}
+  #sceneWrap {height:360px}
 }
-@media(max-width:430px){
-  main{margin-top:14px}
-  .panel{padding:15px}
-  .controls{padding:13px;gap:10px}
-  .readings{padding:0 13px 13px}
-  .info-grid{grid-template-columns:1fr}
+@media(max-width:420px) {
+  .topbar {padding:10px}
+  main {padding:14px 9px 24px}
+  #sceneWrap {height:320px}
+  .info-grid {grid-template-columns:1fr 1fr}
 }
 </style>
 </head>
 
 <body>
-
 <header class="topbar">
-  <div class="brand">PHYSICS LAB LK</div>
-  <button class="btn" id="languageBtn">සිංහල</button>
+  <div class="brand">PHYSICS <span>LAB LK</span></div>
+  <div class="top-actions">
+    <button class="btn" id="languageBtn">සිංහල</button>
+    <button class="btn" onclick="history.back()">← Back</button>
+  </div>
 </header>
 
 <main>
-  <a class="back" href="index.html" id="backBtn">← Home</a>
-
-  <section class="panel">
-    <div class="kicker">PRACTICAL 01</div>
-    <h1 id="title">Usage of the Vernier Callipers</h1>
-    <p class="muted" id="intro">
-      Interactive A/L Physics practical laboratory.
-    </p>
+  <section class="heading">
+    <div>
+      <h1 id="pageTitle">Practical 01 — Vernier Callipers</h1>
+      <div class="sub" id="pageSubtitle">Measurement of length, internal diameter and depth</div>
+    </div>
+    <div class="status" id="statusText">● Interactive 3D Laboratory</div>
   </section>
 
-  <section class="panel lab-panel">
-    <div class="lab-head">
-      <h2 id="apparatusTitle">3D Vernier Callipers Laboratory</h2>
-      <span class="status" id="status">3D READY</span>
-    </div>
-
-    <div id="sceneWrap">
-      <div class="scene-label">3D INTERACTIVE SIMULATION</div>
-      <canvas id="scene"></canvas>
-      <div class="error" id="sceneError" hidden>
-        3D simulation could not load. Please check your internet connection.
+  <section class="lab-layout">
+    <div class="panel">
+      <div class="panel-head">
+        <strong id="apparatusTitle">3D Vernier Callipers</strong>
+        <span class="status" id="modelStatus">Preparing model...</span>
+      </div>
+      <div id="sceneWrap">
+        <div id="loading">Loading 3D laboratory...</div>
+      </div>
+      <div class="scene-help" id="sceneHelp">
+        Drag the slider to measure. Drag empty space to rotate the apparatus.
       </div>
     </div>
 
-    <div class="drag-hint" id="dragHint">
-      Drag the blue moving slider to operate the callipers.
-    </div>
-
-    <div class="controls">
-      <div class="control">
-        <label id="modeLabel" for="mode">Measurement method</label>
-        <select id="mode">
-          <option value="external">External measurement</option>
-          <option value="internal">Internal measurement</option>
-          <option value="depth">Depth measurement</option>
-        </select>
+    <div class="panel">
+      <div class="panel-head">
+        <strong id="controlTitle">Experiment Controls</strong>
+        <span class="status">LC = 0.1 mm</span>
       </div>
 
-      <div class="control">
-        <label id="objectLabel" for="object">Object</label>
-        <select id="object">
-          <option value="block">Rectangular block</option>
-          <option value="cylinder">Cylinder</option>
-          <option value="sphere">Sphere</option>
-          <option value="tube">Hollow tube</option>
-          <option value="container">Container</option>
-        </select>
-      </div>
+      <div class="controls">
+        <div class="control">
+          <label id="modeLabel" for="modeSelect">Measurement type</label>
+          <select id="modeSelect">
+            <option value="external">External measurement</option>
+            <option value="internal">Internal measurement</option>
+            <option value="depth">Depth measurement</option>
+          </select>
+        </div>
 
-      <div class="control">
-        <label id="sizeLabel" for="size">Measurement</label>
-        <input id="size" type="range" min="5" max="60" step="0.1" value="25.3">
-        <div class="range-value"><span id="sizeValue">25.3</span> mm</div>
-      </div>
+        <div class="control">
+          <label id="objectLabel" for="objectSelect">Object</label>
+          <select id="objectSelect">
+            <option value="block">Rectangular block</option>
+            <option value="cylinder">Cylinder</option>
+            <option value="sphere">Sphere</option>
+            <option value="tube">Hollow tube</option>
+            <option value="container">Open container</option>
+          </select>
+        </div>
 
-      <div class="control">
-        <label id="zeroLabel" for="zero">Zero error</label>
-        <select id="zero">
-          <option value="0">0.00 mm</option>
-          <option value="0.1">+0.10 mm</option>
-          <option value="-0.1">−0.10 mm</option>
-          <option value="0.2">+0.20 mm</option>
-          <option value="-0.2">−0.20 mm</option>
-        </select>
-      </div>
-    </div>
+        <div class="control">
+          <label id="positionLabel" for="positionSlider">Move the vernier slider</label>
+          <input id="positionSlider" type="range" min="10" max="40" step="0.1" value="25.3">
+          <div class="range-row">
+            <span>10 mm</span>
+            <strong id="sliderValue">25.3 mm</strong>
+            <span>40 mm</span>
+          </div>
+        </div>
 
-    <div class="readings">
-      <div class="reading">
-        <small id="mainLabel">Main scale reading</small>
-        <strong id="mainValue">25.00 mm</strong>
-      </div>
-      <div class="reading">
-        <small id="vernierLabel">Vernier scale reading</small>
-        <strong id="vernierValue">0.30 mm</strong>
-      </div>
-      <div class="reading">
-        <small id="observedLabel">Observed reading</small>
-        <strong id="observedValue">25.30 mm</strong>
-      </div>
-      <div class="reading">
-        <small id="correctedLabel">Corrected reading</small>
-        <strong id="correctedValue">25.30 mm</strong>
-      </div>
-    </div>
+        <div class="control">
+          <label id="zeroLabel" for="zeroSelect">Zero error</label>
+          <select id="zeroSelect">
+            <option value="0">0.0 mm</option>
+            <option value="0.1">+0.1 mm</option>
+            <option value="-0.1">−0.1 mm</option>
+            <option value="0.2">+0.2 mm</option>
+            <option value="-0.2">−0.2 mm</option>
+          </select>
+        </div>
 
-    <p class="explain" id="explanation">
-      Observed reading = Main scale reading + Vernier scale reading.
-      Corrected reading = Observed reading − Zero error.
-      Least count = 0.1 mm.
-    </p>
+        <button class="btn primary" id="resetBtn" style="width:100%">Reset experiment</button>
 
-    <div style="padding:0 18px 18px">
-      <button class="btn primary" id="reset">↻ Reset experiment</button>
+        <div class="reading">
+          <div class="reading-title" id="readingTitle">Corrected measurement</div>
+          <div class="reading-value" id="finalReading">25.3 mm</div>
+          <div class="reading-detail" id="readingDetails">
+            Main scale reading: 25.0 mm<br>
+            Vernier scale reading: 0.3 mm<br>
+            Least count: 0.1 mm
+          </div>
+        </div>
+
+        <div class="info-grid">
+          <div class="info-box">
+            <small id="msrLabel">Main scale</small>
+            <strong id="msrValue">25.0 mm</strong>
+          </div>
+          <div class="info-box">
+            <small id="vsrLabel">Vernier scale</small>
+            <strong id="vsrValue">0.3 mm</strong>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="panel">
-    <h2 id="infoTitle">Practical information</h2>
-    <div class="info-grid">
-      <div class="info-card">
-        <h3 id="aimTitle">Aim</h3>
-        <p id="aimText">
-          To measure external dimensions, internal diameters and depths
-          using Vernier Callipers.
-        </p>
-      </div>
-      <div class="info-card">
-        <h3 id="principleTitle">Principle</h3>
-        <p id="principleText">
-          Reading = Main scale reading + Vernier scale reading.
-        </p>
-      </div>
-    </div>
+  <section class="method">
+    <h3 id="methodTitle">How to use</h3>
+    <p id="methodText">
+      Place the object between the correct measuring jaws. Move the slider until
+      the jaws gently touch the object. Read the main scale and the coinciding
+      vernier division. Apply zero correction to obtain the corrected reading.
+    </p>
   </section>
 </main>
 
 <footer>
-  <strong>Created &amp; Developed by DULEN SATHMIRA</strong><br>
+  Created &amp; Developed by DULEN SATHMIRA<br><br>
   © 2026 PHYSICS LAB LK. All Rights Reserved.
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
 <script>
 (() => {
 "use strict";
 
 const $ = id => document.getElementById(id);
+const wrap = $("sceneWrap");
+const loading = $("loading");
+
+let scene, camera, renderer, caliper, objectGroup, objectMesh;
+let beam, sliderGroup, depthRod, fixedJaw, movingJaw;
+let mainTicks = [], vernierTicks = [];
+let draggingSlider = false, rotating = false;
+let pointerX = 0, pointerY = 0;
+let rotX = -0.25, rotY = -0.45;
+let language = "en";
+let mode = "external";
+let objectType = "block";
+let measurement = 25.3;
+let zeroError = 0;
+let resizeObserver;
 
 const LC = 0.1;
-const state = {
-  mode:"external",
-  object:"block",
-  size:25.3,
-  zero:0,
-  language:"en",
-  dragging:false
-};
+const MIN = 10;
+const MAX = 40;
+const steel = 0xb8c6d2;
+const darkSteel = 0x65788a;
 
-const words = {
-en:{
- language:"සිංහල",
- title:"Usage of the Vernier Callipers",
- intro:"Interactive A/L Physics practical laboratory.",
- apparatus:"3D Vernier Callipers Laboratory",
- hint:"Drag the blue moving slider to operate the callipers.",
- mode:"Measurement method",
- external:"External measurement",
- internal:"Internal measurement",
- depth:"Depth measurement",
- object:"Object",
- block:"Rectangular block",
- cylinder:"Cylinder",
- sphere:"Sphere",
- tube:"Hollow tube",
- container:"Container",
- size:"Measurement",
- zero:"Zero error",
- main:"Main scale reading",
- vernier:"Vernier scale reading",
- observed:"Observed reading",
- corrected:"Corrected reading",
- explanation:"Observed reading = Main scale reading + Vernier scale reading. Corrected reading = Observed reading − Zero error. Least count = 0.1 mm.",
- reset:"↻ Reset experiment",
- info:"Practical information",
- aim:"Aim",
- aimText:"To measure external dimensions, internal diameters and depths using Vernier Callipers.",
- principle:"Principle",
- principleText:"Reading = Main scale reading + Vernier scale reading.",
- ready:"3D READY",
- adjusted:"ADJUSTED"
-},
-si:{
- language:"English",
- title:"වර්නියර් කැලිපරය භාවිතය",
- intro:"අ.පො.ස. උසස් පෙළ භෞතික විද්‍යා අන්තර්ක්‍රියාකාරී ප්‍රායෝගිකාගාරය.",
- apparatus:"ත්‍රිමාණ වර්නියර් කැලිපර ප්‍රායෝගිකාගාරය",
- hint:"නිල් පැහැති චලනය වන කොටස ඇදගෙන කැලිපරය ක්‍රියාත්මක කරන්න.",
- mode:"මිනුම් ක්‍රමය",
- external:"බාහිර මිනුම",
- internal:"අභ්‍යන්තර මිනුම",
- depth:"ගැඹුර මැනීම",
- object:"මනින වස්තුව",
- block:"සෘජුකෝණාස්‍රාකාර කුට්ටිය",
- cylinder:"සිලින්ඩරය",
- sphere:"ගෝලය",
- tube:"හිස් නළය",
- container:"භාජනය",
- size:"මිනුම",
- zero:"ශූන්‍ය දෝෂය",
- main:"ප්‍රධාන පරිමාණ කියවීම",
- vernier:"වර්නියර් පරිමාණ කියවීම",
- observed:"නිරීක්ෂිත කියවීම",
- corrected:"නිවැරදි කළ කියවීම",
- explanation:"නිරීක්ෂිත කියවීම = ප්‍රධාන පරිමාණ කියවීම + වර්නියර් කියවීම. නිවැරදි කළ කියවීම = නිරීක්ෂිත කියවීම − ශූන්‍ය දෝෂය. කුඩාම මිනුම = 0.1 mm.",
- reset:"↻ නැවත සකසන්න",
- info:"ප්‍රායෝගික තොරතුරු",
- aim:"අරමුණ",
- aimText:"වර්නියර් කැලිපරය භාවිතයෙන් බාහිර මාන, අභ්‍යන්තර විෂ්කම්භ සහ ගැඹුරු මැනීම.",
- principle:"මූලධර්මය",
- principleText:"කියවීම = ප්‍රධාන පරිමාණ කියවීම + වර්නියර් පරිමාණ කියවීම.",
- ready:"සූදානම්",
- adjusted:"වෙනස් කරන ලදී"
+function material(color, metalness=0.65, roughness=0.32) {
+  return new THREE.MeshStandardMaterial({color, metalness, roughness});
 }
-};
+const steelMat = material(steel,0.82,0.26);
+const darkMat = material(darkSteel,0.72,0.32);
+const goldMat = material(0xe8b65c,0.7,0.3);
+const blackMat = material(0x182432,0.1,0.7);
+const blueMat = material(0x248bd0,0.35,0.3);
+const whiteMat = material(0xeaf3fa,0.1,0.5);
 
-const t = key => words[state.language][key] || key;
+function box(parent,x,y,z,w,h,d,mat) {
+  const mesh = new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+  mesh.position.set(x,y,z);
+  parent.add(mesh);
+  return mesh;
+}
+function cylinder(parent,x,y,z,r1,r2,length,mat,segments=20,axis="y") {
+  const mesh = new THREE.Mesh(
+    new THREE.CylinderGeometry(r1,r2,length,segments),
+    mat
+  );
+  mesh.position.set(x,y,z);
+  if(axis==="x") mesh.rotation.z=Math.PI/2;
+  if(axis==="z") mesh.rotation.x=Math.PI/2;
+  parent.add(mesh);
+  return mesh;
+}
+function line(parent,x1,y1,z1,x2,y2,z2,color=0x172536,radius=0.012) {
+  const a=new THREE.Vector3(x1,y1,z1);
+  const b=new THREE.Vector3(x2,y2,z2);
+  const dir=new THREE.Vector3().subVectors(b,a);
+  const mesh=new THREE.Mesh(
+    new THREE.CylinderGeometry(radius,radius,dir.length(),6),
+    material(color,0.35,0.5)
+  );
+  mesh.position.copy(a).add(b).multiplyScalar(0.5);
+  mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir.normalize());
+  parent.add(mesh);
+  return mesh;
+}
 
-let scene, camera, renderer, instrument, objectGroup, containerGroup;
-let sliderGroup, rod, beam;
-let sliderWorldPosition=0;
-let startPointer=0;
-let startSize=0;
-let dragging=false;
+function makeCaliper() {
+  caliper = new THREE.Group();
+  scene.add(caliper);
 
-const sceneCanvas=$("scene");
-const sceneWrap=$("sceneWrap");
+  // Main beam
+  beam = box(caliper,0,0,0,6.5,0.22,0.34,steelMat);
+  box(caliper,0,0.13,0,6.5,0.035,0.35,darkMat);
 
-function material(color,metalness=0.2,roughness=0.4){
-  return new THREE.MeshStandardMaterial({
-    color,
-    metalness,
-    roughness
+  // Main scale marks: 1 mm divisions, 0.1 mm per scene unit
+  for(let i=0;i<=60;i++) {
+    const x=-3.15+i*0.105;
+    const height=(i%10===0)?0.16:(i%5===0?0.11:0.065);
+    const tick=box(caliper,x,0.17,0.185,0.012,height,0.012,blackMat);
+    mainTicks.push(tick);
+  }
+
+  // Main scale numbers
+  for(let i=0;i<=6;i++) {
+    const canvas=document.createElement("canvas");
+    canvas.width=128; canvas.height=64;
+    const ctx=canvas.getContext("2d");
+    ctx.fillStyle="#172536";
+    ctx.font="bold 34px Arial";
+    ctx.textAlign="center";
+    ctx.fillText(String(i*10),64,42);
+    const tex=new THREE.CanvasTexture(canvas);
+    const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true}));
+    sprite.scale.set(0.38,0.19,1);
+    sprite.position.set(-3.1+i*1.05,0.34,0.19);
+    caliper.add(sprite);
+  }
+
+  // Fixed external jaw and fixed internal jaw
+  fixedJaw = new THREE.Group();
+  fixedJaw.position.x=-2.95;
+  caliper.add(fixedJaw);
+  box(fixedJaw,0,-0.43,0,0.22,0.9,0.34,steelMat);
+  box(fixedJaw,0.12,-0.82,0,0.45,0.13,0.34,steelMat);
+  box(fixedJaw,0,0.48,0,0.22,0.78,0.34,steelMat);
+  box(fixedJaw,0.12,0.83,0,0.45,0.12,0.34,steelMat);
+
+  // Sliding carriage
+  sliderGroup = new THREE.Group();
+  caliper.add(sliderGroup);
+
+  box(sliderGroup,0,0.25,0,0.72,0.22,0.48,darkMat);
+  box(sliderGroup,0,0.40,0,0.70,0.07,0.49,steelMat);
+  box(sliderGroup,0,-0.02,0,0.20,0.40,0.40,steelMat);
+
+  // Moving external jaw
+  movingJaw = new THREE.Group();
+  sliderGroup.add(movingJaw);
+  box(movingJaw,0,-0.45,0,0.20,0.88,0.34,steelMat);
+  box(movingJaw,-0.12,-0.88,0,0.45,0.13,0.34,steelMat);
+
+  // Moving internal jaw
+  box(sliderGroup,-0.12,0.83,0,0.45,0.12,0.34,steelMat);
+  box(sliderGroup,0,0.48,0,0.20,0.70,0.34,steelMat);
+
+  // Vernier scale strip
+  box(sliderGroup,0,0.53,0.205,1.15,0.20,0.025,goldMat);
+  for(let i=0;i<=10;i++) {
+    const x=-0.52+i*0.104;
+    const tick=box(sliderGroup,x,0.57,0.225,0.012,0.13,0.012,blackMat);
+    vernierTicks.push(tick);
+  }
+
+  // Lock screw
+  cylinder(sliderGroup,0,0.44,0.34,0.11,0.11,0.12,darkMat,16,"z");
+  cylinder(sliderGroup,0,0.44,0.42,0.055,0.055,0.06,goldMat,16,"z");
+
+  // Depth rod attached to slider
+  depthRod = box(sliderGroup,3.2,0,0,3.0,0.055,0.075,steelMat);
+  box(sliderGroup,4.72,0,0,0.12,0.12,0.11,darkMat);
+
+  // Slider handle
+  box(sliderGroup,0,-0.18,0.27,0.45,0.12,0.08,blueMat);
+
+  // Small screws
+  cylinder(fixedJaw,0,-0.1,0.19,0.055,0.055,0.035,goldMat,12,"z");
+  cylinder(sliderGroup,0,0.15,0.27,0.05,0.05,0.035,goldMat,12,"z");
+}
+
+function clearObject() {
+  if(objectGroup) {
+    caliper.remove(objectGroup);
+    objectGroup.traverse(o=>{
+      if(o.geometry) o.geometry.dispose();
+      if(o.material && o.material.dispose) o.material.dispose();
+    });
+  }
+  objectGroup=new THREE.Group();
+  scene.add(objectGroup);
+  objectMesh=null;
+}
+
+function makeTube() {
+  const outer=new THREE.Mesh(
+    new THREE.CylinderGeometry(0.55,0.55,1.5,32,1,true),
+    material(0x71b8d6,0.55,0.25)
+  );
+  outer.rotation.x=Math.PI/2;
+  outer.position.set(0,-0.5,0);
+  objectGroup.add(outer);
+  const rim=cylinder(objectGroup,0,0.25,0,0.55,0.55,0.10,steelMat,32);
+  rim.rotation.x=Math.PI/2;
+  const inner=cylinder(objectGroup,0,0.26,0,0.38,0.38,0.10,blackMat,32);
+  inner.rotation.x=Math.PI/2;
+}
+
+function makeContainer() {
+  const glassMat=new THREE.MeshStandardMaterial({
+    color:0x55b8df,transparent:true,opacity:0.28,
+    metalness:0.1,roughness:0.2,side:THREE.DoubleSide
   });
-}
-
-const steel=material(0xc4d3df,0.75,0.28);
-const brightSteel=material(0xf0f5fa,0.8,0.2);
-const blue=material(0x2389ce,0.55,0.25);
-const darkBlue=material(0x174b72,0.45,0.35);
-const gold=material(0xc58a48,0.35,0.38);
-const black=material(0x101a27,0.1,0.6);
-const white=material(0xffffff,0.1,0.4);
-
-function box(parent,w,h,d,mat,x,y,z){
-  const mesh=new THREE.Mesh(
-    new THREE.BoxGeometry(w,h,d),mat
+  const wall=new THREE.Mesh(
+    new THREE.CylinderGeometry(0.82,0.82,1.7,32,1,true),
+    glassMat
   );
-  mesh.position.set(x,y,z);
-  mesh.castShadow=true;
-  mesh.receiveShadow=true;
-  parent.add(mesh);
-  return mesh;
+  wall.position.set(0,-0.8,0);
+  objectGroup.add(wall);
+  cylinder(objectGroup,0,-1.65,0,0.82,0.82,0.12,blueMat,32);
+  cylinder(objectGroup,0,0.05,0,0.82,0.82,0.08,steelMat,32);
 }
 
-function cylinder(parent,r1,r2,h,mat,x,y,z,segments=32){
-  const mesh=new THREE.Mesh(
-    new THREE.CylinderGeometry(r1,r2,h,segments),mat
-  );
-  mesh.position.set(x,y,z);
-  mesh.castShadow=true;
-  mesh.receiveShadow=true;
-  parent.add(mesh);
-  return mesh;
-}
+function makeObject() {
+  clearObject();
 
-function makeTextSprite(text,color="#dceeff"){
-  const canvas=document.createElement("canvas");
-  canvas.width=512;
-  canvas.height=100;
-
-  const c=canvas.getContext("2d");
-  c.clearRect(0,0,512,100);
-  c.font="bold 34px Arial";
-  c.fillStyle=color;
-  c.fillText(text,8,60);
-
-  const texture=new THREE.CanvasTexture(canvas);
-  const sprite=new THREE.Sprite(
-    new THREE.SpriteMaterial({
-      map:texture,
-      transparent:true
-    })
-  );
-  sprite.scale.set(2.7,0.53,1);
-  return sprite;
-}
-
-function clearGroup(group){
-  while(group.children.length){
-    const child=group.children[0];
-    group.remove(child);
-    if(child.geometry)child.geometry.dispose();
+  if(mode==="external") {
+    if(objectType==="block") {
+      objectMesh=box(objectGroup,0,-0.65,0,1.15,1.15,0.75,blueMat);
+      box(objectGroup,0,-0.05,0,1.15,0.07,0.75,whiteMat);
+    } else if(objectType==="cylinder") {
+      objectMesh=cylinder(objectGroup,0,-0.62,0,0.55,0.55,1.1,blueMat,32);
+    } else if(objectType==="sphere") {
+      objectMesh=new THREE.Mesh(new THREE.SphereGeometry(0.58,24,16),blueMat);
+      objectMesh.position.set(0,-0.62,0);
+      objectGroup.add(objectMesh);
+    } else {
+      objectMesh=box(objectGroup,0,-0.6,0,1.0,1.0,0.7,blueMat);
+    }
+    objectGroup.position.set(-1.7,-0.2,0);
+  } else if(mode==="internal") {
+    makeTube();
+    objectGroup.position.set(-1.8,-0.1,0);
+  } else {
+    makeContainer();
+    objectGroup.position.set(1.1,-1.0,0);
   }
 }
 
-function init3D(){
-  if(!window.THREE){
-    $("sceneError").hidden=false;
-    return false;
+function updateModel() {
+  if(!sliderGroup) return;
+  const x=-2.95+(measurement/10);
+  sliderGroup.position.x=x;
+
+  // The vernier scale and its zero move with the carriage.
+  // Depth rod extends from the carriage toward the free end.
+  if(mode==="depth") {
+    caliper.rotation.z=-Math.PI/2;
+    sliderGroup.position.x=-0.2;
+    sliderGroup.position.y=0;
+    objectGroup.position.set(1.1,-1.0,0);
+  } else {
+    caliper.rotation.z=0;
+    sliderGroup.position.x=x;
+    sliderGroup.position.y=0;
+  }
+
+  makeObject();
+  updateReadout();
+}
+
+function updateReadout() {
+  const raw=Math.round(measurement*10)/10;
+  const msr=Math.floor(raw);
+  const vsr=Math.round((raw-msr)*10)/10;
+  const corrected=raw-zeroError;
+  $("sliderValue").textContent=raw.toFixed(1)+" mm";
+  $("finalReading").textContent=corrected.toFixed(1)+" mm";
+  $("msrValue").textContent=msr.toFixed(1)+" mm";
+  $("vsrValue").textContent=vsr.toFixed(1)+" mm";
+  $("readingDetails").innerHTML=
+    `Main scale reading: ${msr.toFixed(1)} mm<br>`+
+    `Vernier scale reading: ${vsr.toFixed(1)} mm<br>`+
+    `Least count: ${LC.toFixed(1)} mm<br>`+
+    `Zero correction: ${(-zeroError).toFixed(1)} mm`;
+}
+
+function init3D() {
+  if(!window.THREE) {
+    loading.textContent="3D library could not load. Check your internet connection and refresh.";
+    return;
   }
 
   scene=new THREE.Scene();
-  scene.background=new THREE.Color(0x0a192b);
+  scene.background=new THREE.Color(0x0b1928);
 
-  camera=new THREE.PerspectiveCamera(
-    38,
-    1,
-    0.1,
-    100
-  );
-  camera.position.set(0,3.8,15);
+  camera=new THREE.PerspectiveCamera(38,1,0.1,100);
+  camera.position.set(0,2.5,9.5);
   camera.lookAt(0,0,0);
 
-  renderer=new THREE.WebGLRenderer({
-    canvas:sceneCanvas,
-    antialias:true,
-    alpha:false
-  });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
-  renderer.shadowMap.enabled=true;
-  renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
+  renderer.setSize(wrap.clientWidth,wrap.clientHeight);
+  renderer.outputColorSpace=THREE.SRGBColorSpace;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure=1.15;
+  wrap.insertBefore(renderer.domElement,loading);
 
-  const ambient=new THREE.HemisphereLight(0xc9e6ff,0x18283a,2.0);
-  scene.add(ambient);
+  scene.add(new THREE.HemisphereLight(0xcce6ff,0x263344,2.0));
+  const key=new THREE.DirectionalLight(0xffffff,2.0);
+  key.position.set(-4,7,6);
+  scene.add(key);
+  const fill=new THREE.DirectionalLight(0x64baff,0.8);
+  fill.position.set(5,2,-5);
+  scene.add(fill);
 
-  const keyLight=new THREE.DirectionalLight(0xffffff,3);
-  keyLight.position.set(4,8,10);
-  keyLight.castShadow=true;
-  scene.add(keyLight);
+  makeCaliper();
+  makeObject();
+  updateModel();
 
-  const fillLight=new THREE.PointLight(0x3a9bff,35,30);
-  fillLight.position.set(-6,2,5);
-  scene.add(fillLight);
+  loading.style.display="none";
+  $("modelStatus").textContent="3D model ready";
 
-  instrument=new THREE.Group();
-  scene.add(instrument);
-
-  objectGroup=new THREE.Group();
-  scene.add(objectGroup);
-
-  containerGroup=new THREE.Group();
-  scene.add(containerGroup);
-
-  const floor=box(scene,200,0.1,200,material(0x102238),0,-4.5,0);
-  floor.receiveShadow=true;
-
-  resize3D();
-  buildModel();
-  animate3D();
-
-  return true;
+  resizeObserver=new ResizeObserver(resize);
+  resizeObserver.observe(wrap);
+  animate();
 }
 
-function resize3D(){
-  if(!renderer || !camera)return;
-
-  const w=sceneWrap.clientWidth;
-  const h=sceneWrap.clientHeight;
-  if(!w || !h)return;
-
-  renderer.setSize(w,h,false);
+function resize() {
+  if(!renderer || !camera) return;
+  const w=wrap.clientWidth,h=wrap.clientHeight;
   camera.aspect=w/h;
   camera.updateProjectionMatrix();
+  renderer.setSize(w,h);
 }
 
-function addScaleMarks(){
-  for(let i=0;i<=60;i++){
-    const x=-3.5+i*0.1;
-    const length=i%10===0?0.22:(i%5===0?0.15:0.08);
-    box(instrument,0.012,length,0.025,black,x,0.16,0.19);
+function animate() {
+  requestAnimationFrame(animate);
+  if(!renderer) return;
+  caliper.rotation.x=rotX;
+  if(mode!=="depth") caliper.rotation.y=rotY;
+  renderer.render(scene,camera);
+}
 
-    if(i%10===0){
-      const sprite=makeTextSprite(String(i));
-      sprite.position.set(x,0.42,0.23);
-      sprite.scale.set(0.35,0.16,1);
-      instrument.add(sprite);
-    }
+function pointerDown(e) {
+  pointerX=e.clientX;
+  pointerY=e.clientY;
+  const rect=renderer.domElement.getBoundingClientRect();
+  const nx=((e.clientX-rect.left)/rect.width)*2-1;
+  const ny=-((e.clientY-rect.top)/rect.height)*2+1;
+  const ray=new THREE.Raycaster();
+  ray.setFromCamera(new THREE.Vector2(nx,ny),camera);
+  const hits=ray.intersectObject(sliderGroup,true);
+  if(hits.length) {
+    draggingSlider=true;
+  } else {
+    rotating=true;
+  }
+  renderer.domElement.setPointerCapture(e.pointerId);
+}
+function pointerMove(e) {
+  if(draggingSlider) {
+    const dx=e.clientX-pointerX;
+    measurement=Math.max(MIN,Math.min(MAX,measurement+dx*0.045));
+    measurement=Math.round(measurement*10)/10;
+    $("positionSlider").value=measurement;
+    pointerX=e.clientX;
+    updateModel();
+  } else if(rotating) {
+    rotY+=(e.clientX-pointerX)*0.008;
+    rotX+=(e.clientY-pointerY)*0.006;
+    rotX=Math.max(-1.1,Math.min(1.1,rotX));
+    pointerX=e.clientX;
+    pointerY=e.clientY;
   }
 }
-
-function buildFixedJaws(){
-  // Fixed body
-  box(instrument,0.28,1.65,0.55,steel,-3.5,-0.15,0);
-
-  // Fixed external jaw
-  box(instrument,0.34,1.0,0.55,brightSteel,-3.5,-1.25,0);
-
-  // Fixed internal jaw
-  box(instrument,0.25,0.85,0.35,brightSteel,-3.5,1.05,0);
-
-  // Fixed jaw tips
-  box(instrument,0.36,0.12,0.4,steel,-3.5,-1.78,0);
-  box(instrument,0.3,0.12,0.35,steel,-3.5,1.48,0);
+function pointerUp() {
+  draggingSlider=false;
+  rotating=false;
 }
 
-function buildMovingSlider(){
-  sliderGroup=new THREE.Group();
-  instrument.add(sliderGroup);
-
-  // Slider body
-  box(sliderGroup,0.48,1.55,0.7,blue,0,0,0);
-
-  // Top and bottom rails
-  box(sliderGroup,0.55,0.12,0.75,brightSteel,0,0.78,0);
-  box(sliderGroup,0.55,0.12,0.75,brightSteel,0,-0.78,0);
-
-  // Moving external jaw
-  box(sliderGroup,0.34,1.0,0.55,brightSteel,0,-1.30,0);
-  box(sliderGroup,0.36,0.12,0.4,steel,0,-1.83,0);
-
-  // Moving internal jaw
-  box(sliderGroup,0.25,0.85,0.35,brightSteel,0,1.05,0);
-  box(sliderGroup,0.3,0.12,0.35,steel,0,1.48,0);
-
-  // Vernier scale
-  for(let i=0;i<=10;i++){
-    box(
-      sliderGroup,
-      0.018,
-      i%5===0?0.28:0.15,
-      0.035,
-      black,
-      -0.20+i*0.09,
-      0.96,
-      0.37
-    );
-  }
-
-  // Depth rod is connected to moving slider.
-  rod=box(sliderGroup,0.09,0.09,0.09,brightSteel,0,0,0);
-}
-
-function buildExternalObject(){
-  const width=state.size*0.1;
-
-  if(state.object==="sphere"){
-    const obj=new THREE.Mesh(
-      new THREE.SphereGeometry(0.45,40,32),
-      gold
-    );
-    obj.position.set(-3.5+width/2,-1.1,0);
-    obj.castShadow=true;
-    objectGroup.add(obj);
-  }else if(state.object==="cylinder"){
-    cylinder(
-      objectGroup,0.43,0.43,Math.max(width,0.2),
-      gold,-3.5+width/2,-1.15,0,40
-    );
-    const obj=objectGroup.children[0];
-    if(obj)obj.rotation.z=Math.PI/2;
-  }else{
-    box(
-      objectGroup,
-      Math.max(width,0.2),
-      0.65,
-      0.65,
-      gold,
-      -3.5+width/2,
-      -1.15,
-      0
-    );
-  }
-}
-
-function buildInternalObject(){
-  const width=state.size*0.1+0.7;
-
-  // Hollow tube body
-  const outer=new THREE.Mesh(
-    new THREE.CylinderGeometry(0.9,0.9,1.0,48,1,true),
-    gold
-  );
-  outer.rotation.z=Math.PI/2;
-  outer.position.set(-3.1+width/2,0.1,0);
-  outer.castShadow=true;
-  objectGroup.add(outer);
-
-  const inner=new THREE.Mesh(
-    new THREE.CylinderGeometry(0.58,0.58,1.02,48,1,true),
-    black
-  );
-  inner.rotation.z=Math.PI/2;
-  inner.position.copy(outer.position);
-  objectGroup.add(inner);
-
-  // Front and back rim rings
-  for(const x of [-3.1,-3.1+width]){
-    const ring=new THREE.Mesh(
-      new THREE.TorusGeometry(0.75,0.13,12,48),
-      gold
-    );
-    ring.rotation.y=Math.PI/2;
-    ring.position.set(x,0.1,0);
-    objectGroup.add(ring);
-  }
-}
-
-function buildDepthContainer(){
-  // Container sits beneath the vertically rotated caliper.
-  box(containerGroup,2.5,0.16,1.6,gold,0,-2.2,0);
-  box(containerGroup,0.16,2.0,1.6,gold,-1.17,-3.1,0);
-  box(containerGroup,0.16,2.0,1.6,gold,1.17,-3.1,0);
-  box(containerGroup,2.2,2.0,0.12,gold,0,-3.1,-0.72);
-  box(containerGroup,2.2,2.0,0.12,gold,0,-3.1,0.72);
-
-  // Dark hollow inside
-  box(
-    containerGroup,
-    2.05,1.8,0.05,
-    black,
-    0,-3.1,0
-  );
-}
-
-function buildModel(){
-  clearGroup(instrument);
-  clearGroup(objectGroup);
-  clearGroup(containerGroup);
-
-  instrument.rotation.set(0,0,0);
-  instrument.position.set(0,0,0);
-
-  if(state.mode==="depth"){
-    buildFixedJaws();
-    buildMovingSlider();
-    addScaleMarks();
-
-    // Rotate the complete caliper vertically.
-    instrument.rotation.z=-Math.PI/2;
-
-    // Depth rod projects from the moving slider towards the container.
-    const localSlider=-3.5+state.size*0.1;
-    sliderGroup.position.x=localSlider;
-
-    rod.position.set(
-      0,
-      0,
-      0
-    );
-
-    const rodLength=Math.max(0.15,4.15-localSlider);
-    const rodMesh=box(
-      sliderGroup,
-      rodLength,
-      0.09,
-      0.09,
-      brightSteel,
-      rodLength/2+0.25,
-      0,
-      0
-    );
-    rodMesh.position.x=rodLength/2+0.25;
-
-    buildDepthContainer();
-
-    instrument.position.set(0,0.1,0);
-  }else{
-    buildFixedJaws();
-    buildMovingSlider();
-    addScaleMarks();
-
-    const localSlider=-3.5+state.size*0.1;
-    sliderGroup.position.x=localSlider;
-
-    // The depth rod stays connected to the moving slider.
-    const rodLength=1.0;
-    const rodMesh=box(
-      sliderGroup,
-      rodLength,
-      0.09,
-      0.09,
-      brightSteel,
-      0.7,
-      0,
-      0
-    );
-    rodMesh.position.set(0.7,0,0);
-
-    if(state.mode==="external"){
-      buildExternalObject();
-    }else{
-      buildInternalObject();
-    }
-  }
-}
-
-function updateModel(){
-  if(!instrument)return;
-  buildModel();
-}
-
-function animate3D(){
-  requestAnimationFrame(animate3D);
-  if(renderer && scene && camera){
-    renderer.render(scene,camera);
-  }
-}
-
-function updateReading(){
-  const measured=Number(state.size.toFixed(1));
-  const main=Math.floor(measured);
-  const vernier=Math.round((measured-main)/LC)*LC;
-  const observed=main+vernier;
-  const corrected=observed-state.zero;
-
-  $("sizeValue").textContent=measured.toFixed(1);
-  $("mainValue").textContent=main.toFixed(2)+" mm";
-  $("vernierValue").textContent=vernier.toFixed(2)+" mm";
-  $("observedValue").textContent=observed.toFixed(2)+" mm";
-  $("correctedValue").textContent=corrected.toFixed(2)+" mm";
-  $("size").value=measured;
-
-  updateModel();
-}
-
-function updateLanguage(){
-  const keys=[
-    ["title","title"],
-    ["intro","intro"],
-    ["apparatusTitle","apparatus"],
-    ["dragHint","hint"],
-    ["modeLabel","mode"],
-    ["objectLabel","object"],
-    ["sizeLabel","size"],
-    ["zeroLabel","zero"],
-    ["mainLabel","main"],
-    ["vernierLabel","vernier"],
-    ["observedLabel","observed"],
-    ["correctedLabel","corrected"],
-    ["explanation","explanation"],
-    ["reset","reset"],
-    ["infoTitle","info"],
-    ["aimTitle","aim"],
-    ["aimText","aimText"],
-    ["principleTitle","principle"],
-    ["principleText","principleText"]
-  ];
-
-  keys.forEach(([id,key])=>{
-    $(id).textContent=t(key);
-  });
-
-  $("languageBtn").textContent=t("language");
-
-  const modes=$("mode").options;
-  modes[0].textContent=t("external");
-  modes[1].textContent=t("internal");
-  modes[2].textContent=t("depth");
-
-  const objects=$("object").options;
-  objects[0].textContent=t("block");
-  objects[1].textContent=t("cylinder");
-  objects[2].textContent=t("sphere");
-  objects[3].textContent=t("tube");
-  objects[4].textContent=t("container");
-}
-
-function setSize(value){
-  state.size=Math.max(5,Math.min(60,Math.round(value*10)/10));
-  $("status").textContent=t("adjusted");
-  updateReading();
-}
-
-function pointerToWorld(event){
-  const rect=sceneCanvas.getBoundingClientRect();
-  const x=(event.clientX-rect.left)/rect.width;
-  const y=(event.clientY-rect.top)/rect.height;
-
-  const ndcX=x*2-1;
-  const ndcY=1-y*2;
-
-  const point=new THREE.Vector3(ndcX,ndcY,0.5);
-  point.unproject(camera);
-
-  const direction=point.sub(camera.position).normalize();
-  const distance=-camera.position.z/direction.z;
-  return camera.position.clone().add(direction.multiplyScalar(distance));
-}
-
-function isSliderHit(point){
-  if(state.mode==="depth"){
-    return point.y>-2.2 && point.y<3.5 &&
-           Math.abs(point.x)<1.8;
-  }
-
-  const sliderX=-3.5+state.size*0.1;
-  return Math.abs(point.x-sliderX)<1.2 &&
-         Math.abs(point.y)<2.2;
-}
-
-sceneCanvas.addEventListener("pointerdown",event=>{
-  if(!camera)return;
-
-  const point=pointerToWorld(event);
-  if(!isSliderHit(point))return;
-
-  dragging=true;
-  startPointer=state.mode==="depth"?point.y:point.x;
-  startSize=state.size;
-
-  sceneCanvas.setPointerCapture(event.pointerId);
-});
-
-sceneCanvas.addEventListener("pointermove",event=>{
-  if(!dragging)return;
-
-  const point=pointerToWorld(event);
-
-  if(state.mode==="depth"){
-    const delta=startPointer-point.y;
-    setSize(startSize+delta*10);
-  }else{
-    const delta=point.x-startPointer;
-    setSize(startSize+delta*10);
-  }
-});
-
-function stopDrag(){
-  dragging=false;
-}
-sceneCanvas.addEventListener("pointerup",stopDrag);
-sceneCanvas.addEventListener("pointercancel",stopDrag);
-sceneCanvas.addEventListener("lostpointercapture",stopDrag);
-
-$("mode").addEventListener("change",event=>{
-  state.mode=event.target.value;
-
-  if(state.mode==="internal"){
-    state.object="tube";
-    $("object").value="tube";
-  }
-
-  if(state.mode==="depth"){
-    state.object="container";
-    $("object").value="container";
-  }
-
-  if(state.mode==="external"){
-    state.object="block";
-    $("object").value="block";
-  }
-
-  $("status").textContent=t("adjusted");
-  updateReading();
-});
-
-$("object").addEventListener("change",event=>{
-  state.object=event.target.value;
+// Slider and experiment controls
+$("positionSlider").addEventListener("input", e => {
+  measurement=Number(e.target.value);
   updateModel();
 });
 
-$("size").addEventListener("input",event=>{
-  setSize(Number(event.target.value));
+$("zeroSelect").addEventListener("change", e => {
+  zeroError=Number(e.target.value);
+  updateReadout();
 });
 
-$("zero").addEventListener("change",event=>{
-  state.zero=Number(event.target.value);
-  updateReading();
-});
+$("modeSelect").addEventListener("change", e => {
+  mode=e.target.value;
 
-$("reset").addEventListener("click",()=>{
-  state.mode="external";
-  state.object="block";
-  state.size=25.3;
-  state.zero=0;
+  if(mode==="external") {
+    objectType="block";
+    $("objectSelect").value="block";
+    $("objectSelect").disabled=false;
+  } else if(mode==="internal") {
+    objectType="tube";
+    $("objectSelect").value="tube";
+    $("objectSelect").disabled=true;
+  } else {
+    objectType="container";
+    $("objectSelect").value="container";
+    $("objectSelect").disabled=true;
+  }
 
-  $("mode").value="external";
-  $("object").value="block";
-  $("zero").value="0";
-  $("status").textContent=t("ready");
-
-  updateReading();
-});
-
-$("languageBtn").addEventListener("click",()=>{
-  state.language=state.language==="en"?"si":"en";
-  document.documentElement.lang=state.language;
+  updateModel();
   updateLanguage();
 });
 
-if("ResizeObserver" in window){
-  new ResizeObserver(resize3D).observe(sceneWrap);
-}else{
-  window.addEventListener("resize",resize3D);
+$("objectSelect").addEventListener("change", e => {
+  objectType=e.target.value;
+  updateModel();
+});
+
+$("resetBtn").addEventListener("click", () => {
+  measurement=25.3;
+  zeroError=0;
+  $("positionSlider").value=measurement;
+  $("zeroSelect").value="0";
+  updateModel();
+});
+
+const canvas=renderer.domElement;
+canvas.addEventListener("pointerdown",pointerDown);
+canvas.addEventListener("pointermove",pointerMove);
+canvas.addEventListener("pointerup",pointerUp);
+canvas.addEventListener("pointercancel",pointerUp);
+canvas.addEventListener("lostpointercapture",pointerUp);
+
+// Sinhala and English translations
+const translations = {
+  en: {
+    title:"Practical 01 — Vernier Callipers",
+    subtitle:"Measurement of length, internal diameter and depth",
+    status:"● Interactive 3D Laboratory",
+    apparatus:"3D Vernier Callipers",
+    controls:"Experiment Controls",
+    mode:"Measurement type",
+    external:"External measurement",
+    internal:"Internal measurement",
+    depth:"Depth measurement",
+    object:"Object",
+    block:"Rectangular block",
+    cylinder:"Cylinder",
+    sphere:"Sphere",
+    tube:"Hollow tube",
+    container:"Open container",
+    position:"Move the vernier slider",
+    zero:"Zero error",
+    reset:"Reset experiment",
+    reading:"Corrected measurement",
+    msr:"Main scale",
+    vsr:"Vernier scale",
+    method:"How to use",
+    methodText:"Place the object between the correct measuring jaws. Move the slider until the jaws gently touch the object. Read the main scale and the coinciding vernier division. Apply zero correction to obtain the corrected reading.",
+    help:"Drag the slider to measure. Drag empty space to rotate the apparatus.",
+    ready:"3D model ready",
+    loading:"Loading 3D laboratory..."
+  },
+  si: {
+    title:"ප්‍රායෝගිකය 01 — වර්නියර් කැලිපරය",
+    subtitle:"දිග, අභ්‍යන්තර විෂ්කම්භය සහ ගැඹුර මැනීම",
+    status:"● අන්තර්ක්‍රියාකාරී ත්‍රිමාණ විද්‍යාගාරය",
+    apparatus:"ත්‍රිමාණ වර්නියර් කැලිපරය",
+    controls:"පරීක්ෂණ පාලක",
+    mode:"මිනුම් වර්ගය",
+    external:"බාහිර මිනුම",
+    internal:"අභ්‍යන්තර මිනුම",
+    depth:"ගැඹුර මැනීම",
+    object:"මනින වස්තුව",
+    block:"සෘජුකෝණාස්‍රාකාර කුට්ටිය",
+    cylinder:"සිලින්ඩරය",
+    sphere:"ගෝලය",
+    tube:"හිස් නළය",
+    container:"විවෘත භාජනය",
+    position:"වර්නියර් ස්ලයිඩරය ගෙනයන්න",
+    zero:"ශුන්‍ය දෝෂය",
+    reset:"පරීක්ෂණය නැවත සකසන්න",
+    reading:"නිවැරදි කළ මිනුම",
+    msr:"ප්‍රධාන පරිමාණ කියවීම",
+    vsr:"වර්නියර් පරිමාණ කියවීම",
+    method:"භාවිතා කරන ආකාරය",
+    methodText:"මැනිය යුතු වස්තුවට ගැළපෙන හනු අතර තබන්න. හනු වස්තුවට මෘදුව ස්පර්ශ වන තුරු ස්ලයිඩරය ගෙනයන්න. ප්‍රධාන පරිමාණ කියවීම සහ සමපාත වන වර්නියර් කොටස කියවන්න. ශුන්‍ය නිවැරදි කිරීම යොදා නිවැරදි මිනුම ලබාගන්න.",
+    help:"මිනුම වෙනස් කිරීමට ස්ලයිඩරය ඇදගෙන යන්න. උපකරණය කරකැවීමට හිස් ප්‍රදේශය ඇදගෙන යන්න.",
+    ready:"ත්‍රිමාණ ආකෘතිය සූදානම්",
+    loading:"ත්‍රිමාණ විද්‍යාගාරය පූරණය වෙමින්..."
+  }
+};
+
+function updateLanguage() {
+  const t=translations[language];
+
+  $("pageTitle").textContent=t.title;
+  $("pageSubtitle").textContent=t.subtitle;
+  $("statusText").textContent=t.status;
+  $("apparatusTitle").textContent=t.apparatus;
+  $("controlTitle").textContent=t.controls;
+  $("modeLabel").textContent=t.mode;
+  $("objectLabel").textContent=t.object;
+  $("positionLabel").textContent=t.position;
+  $("zeroLabel").textContent=t.zero;
+  $("resetBtn").textContent=t.reset;
+  $("readingTitle").textContent=t.reading;
+  $("msrLabel").textContent=t.msr;
+  $("vsrLabel").textContent=t.vsr;
+  $("methodTitle").textContent=t.method;
+  $("methodText").textContent=t.methodText;
+  $("sceneHelp").textContent=t.help;
+  $("modelStatus").textContent=t.ready;
+  $("languageBtn").textContent=language==="en"?"සිංහල":"English";
+
+  const modeSelect=$("modeSelect");
+  modeSelect.options[0].textContent=t.external;
+  modeSelect.options[1].textContent=t.internal;
+  modeSelect.options[2].textContent=t.depth;
+
+  const objectSelect=$("objectSelect");
+  objectSelect.options[0].textContent=t.block;
+  objectSelect.options[1].textContent=t.cylinder;
+  objectSelect.options[2].textContent=t.sphere;
+  objectSelect.options[3].textContent=t.tube;
+  objectSelect.options[4].textContent=t.container;
 }
+
+$("languageBtn").addEventListener("click", () => {
+  language=language==="en"?"si":"en";
+  updateLanguage();
+});
 
 updateLanguage();
+updateReadout();
 
-if(init3D()){
-  updateReading();
-}
-
-})();
+})(); 
 </script>
 </body>
 </html>
+
+
