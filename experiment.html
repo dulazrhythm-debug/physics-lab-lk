@@ -3,399 +3,178 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080e1a">
-<title>Vernier Calipers | PHYSICS LAB LK</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Physics Practical | PHYSICS LAB LK</title>
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#080e1a;color:#edf4ff;font-family:Arial,sans-serif}
-header{padding:17px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #26364c}
-.brand{font-weight:bold;letter-spacing:1px}
-.brand span{color:#60a5ff}
-button,select,input{font:inherit}
-#languageBtn{background:#17263c;color:white;border:1px solid #354b69;padding:10px 14px;border-radius:8px}
-main{max-width:1150px;margin:auto;padding:25px 18px}
-a{color:#80b8ff;text-decoration:none}
-.back{font-size:13px}
-h1{font-size:30px;margin:22px 0 8px}
-.subtitle{color:#91a2ba;line-height:1.7;margin-bottom:25px}
-.panel{background:#111c2d;border:1px solid #263850;border-radius:13px;padding:20px;margin-bottom:18px}
-h2{font-size:19px;margin-bottom:15px}
-h3{font-size:15px;margin-bottom:9px}
-p,li{color:#b7c5d8;line-height:1.8;font-size:14px}
-ul{padding-left:22px}
-.materials{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
-.material{background:#17263a;border:1px solid #2b405c;border-radius:9px;padding:13px;color:#c9d8eb;font-size:13px}
-.activity-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
-.activity{background:#17263a;border:1px solid #2b405c;border-radius:9px;padding:14px;color:#dce9fa;text-align:left;line-height:1.5}
-.activity.active{border-color:#559fff;background:#1b3455}
-.lab{overflow:hidden}
-.lab-toolbar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#83b9ff;font-size:11px;letter-spacing:1px;margin-bottom:15px}
-.instrument-area{background:#101b2c;border-radius:10px;overflow:hidden}
-canvas{width:100%;height:auto;display:block;touch-action:none}
-.measurement-panel{margin-top:15px;background:#0b1525;border:1px solid #263850;border-radius:10px;padding:16px}
-.reading-heading{display:flex;justify-content:space-between;gap:10px;color:#91a4bd;font-size:12px}
-.main-reading{text-align:center;padding:18px}
-.main-reading small{display:block;color:#8da5c2;font-size:11px;margin-bottom:8px}
-.main-reading strong{font-size:35px;color:#65aaff}
-.main-reading strong span{font-size:15px}
-.reading-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
-.reading-box{background:#15243a;padding:12px;border-radius:8px}
-.reading-box small{display:block;color:#91a5bf;font-size:11px;margin-bottom:7px}
-.reading-box strong{font-size:14px}
-.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px;margin-top:15px}
-.control{display:flex;flex-direction:column;gap:8px}
-.control label{font-size:12px;color:#9eb1ca}
-.control select{background:#17263b;color:white;border:1px solid #354c69;border-radius:8px;padding:12px}
-.control input{width:100%;accent-color:#4b9cff}
-.reset{background:#245eac;color:white;border:0;border-radius:8px;padding:12px;margin-top:15px;width:100%}
-.formula{background:#0b1525;border-radius:9px;padding:15px;margin-top:12px;color:#a9cfff;line-height:2}
-footer{text-align:center;border-top:1px solid #26364c;padding:25px;color:#8292a9;font-size:11px;line-height:2}
-footer strong{display:block;color:#8bbaff;letter-spacing:2px}
-@media(max-width:500px){h1{font-size:25px}.panel{padding:15px}.main-reading strong{font-size:29px}}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:#07111f;
+  color:#eaf2ff;
+  font-family:Arial,sans-serif;
+}
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:16px;
+  background:#0d1b2e;
+  border-bottom:1px solid #203650;
+}
+.logo{font-weight:bold;color:#55aaff}
+button,a{
+  border:0;
+  border-radius:8px;
+  padding:10px 14px;
+  background:#1478d4;
+  color:white;
+  text-decoration:none;
+  cursor:pointer;
+}
+main{
+  width:min(1000px,94%);
+  margin:25px auto;
+}
+.panel{
+  background:#101f33;
+  border:1px solid #263c57;
+  border-radius:14px;
+  padding:20px;
+  margin-bottom:18px;
+}
+h1{font-size:25px;line-height:1.4}
+h2{font-size:18px;color:#70baff}
+.muted{color:#a8bad0;line-height:1.7}
+#vernierCanvas{
+  width:100%;
+  display:block;
+  background:#091525;
+  border:1px solid #29415f;
+  border-radius:10px;
+}
+#apparatus-area{display:none}
+footer{
+  text-align:center;
+  padding:25px 12px;
+  color:#8295ad;
+  font-size:12px;
+}
 </style>
 </head>
+
 <body>
 
 <header>
- <div class="brand">⚛ PHYSICS LAB <span>LK</span></div>
- <button id="languageBtn">සිංහල</button>
+  <div class="logo">PHYSICS LAB LK</div>
+  <button id="languageBtn">සිංහල</button>
 </header>
 
 <main>
- <a class="back" href="practice.html" id="backLink">← PRACTICAL LIBRARY</a>
 
- <h1 id="pageTitle">01 — Usage of Vernier Callipers</h1>
- <p class="subtitle" id="pageSubtitle">
-  Measurement practical · NIE A/L Physics Practical Handbook
- </p>
+  <a href="practice.html" id="backBtn">← Practical Library</a>
 
- <section class="panel">
-  <h2 id="objectiveTitle">Experiment Objectives</h2>
-  <p id="objective">
-   Use Vernier callipers to measure dimensions and determine the volumes of different objects.
-  </p>
- </section>
+  <section class="panel">
+    <p class="muted" id="practicalNumber">PRACTICAL</p>
+    <h1 id="practicalTitle">Loading practical...</h1>
+    <p class="muted" id="intro">
+      Select a practical from the practical library.
+    </p>
+  </section>
 
- <section class="panel">
-  <h2 id="materialsTitle">Materials & Apparatus</h2>
-  <div class="materials" id="materials">
-   <div class="material">Vernier callipers</div>
-   <div class="material">Wooden block (about 2 × 4 × 6 cm)</div>
-   <div class="material">PVC tubing (about 1.3 cm diameter, 6 cm long)</div>
-   <div class="material">Solid sphere (about 2 cm diameter)</div>
-   <div class="material">Hollow cylinder (Archimedes cylinder and bucket)</div>
-  </div>
- </section>
+  <section class="panel" id="apparatus-area">
+    <h2 id="apparatusTitle">Apparatus Simulation</h2>
+    <canvas id="vernierCanvas"></canvas>
+    <p class="muted" id="simulationNote">
+      Interactive apparatus simulation.
+    </p>
+  </section>
 
- <section class="panel">
-  <h2 id="activityTitle">Select an Experiment Activity</h2>
-  <div class="activity-list">
-   <button class="activity active" data-activity="wood" id="woodBtn">
-    01 · Wooden Block<br><small>Length, breadth and height</small>
-   </button>
-   <button class="activity" data-activity="tube" id="tubeBtn">
-    02 · PVC Tubing<br><small>External and internal diameters</small>
-   </button>
-   <button class="activity" data-activity="sphere" id="sphereBtn">
-    03 · Solid Sphere<br><small>Diameter measurement</small>
-   </button>
-   <button class="activity" data-activity="hollow" id="hollowBtn">
-    04 · Hollow Cylinder<br><small>Internal diameter and depth</small>
-   </button>
-  </div>
-  <p id="activityDescription" style="margin-top:15px">
-   Measure the length, breadth and height of the wooden block at three different places.
-  </p>
- </section>
-
- <section class="panel lab">
-  <div class="lab-toolbar">
-   <span id="instrumentName">INTERACTIVE 2D INSTRUMENT</span>
-   <span id="simulationStatus">READY</span>
-  </div>
-
-  <div class="instrument-area">
-   <canvas id="vernierCanvas" aria-label="Vernier calipers simulation"></canvas>
-  </div>
-
-  <div class="measurement-panel">
-   <div class="reading-heading">
-    <span id="measurementLabel">MEASUREMENT / මිනුම</span>
-    <span id="labMode">EXTERNAL MEASUREMENT</span>
-   </div>
-
-   <div class="main-reading">
-    <small id="finalLabel">FINAL READING</small>
-    <strong id="finalReading">0.00 <span>mm</span></strong>
-   </div>
-
-   <div class="reading-grid">
-    <div class="reading-box">
-     <small id="msrLabel">Main Scale Reading</small>
-     <strong id="mainScaleReading">0.00 mm</strong>
-    </div>
-    <div class="reading-box">
-     <small id="vsrLabel">Vernier Scale Reading</small>
-     <strong id="vernierScaleReading">0.00 mm</strong>
-    </div>
-    <div class="reading-box">
-     <small id="lcLabel">Least Count</small>
-     <strong id="leastCount">0.10 mm</strong>
-    </div>
-    <div class="reading-box">
-     <small id="zeroLabel">Zero Correction</small>
-     <strong id="zeroCorrection">0.00 mm</strong>
-    </div>
-   </div>
-  </div>
-
-  <div class="controls">
-   <div class="control">
-    <label id="modeLabel" for="measurementMode">Measurement Type</label>
-    <select id="measurementMode">
-     <option value="external">External Measurement</option>
-     <option value="internal">Internal Measurement</option>
-     <option value="depth">Depth Measurement</option>
-    </select>
-   </div>
-
-   <div class="control">
-    <label id="objectLabel" for="objectType">Object</label>
-    <select id="objectType">
-     <option value="block">Wooden Block</option>
-     <option value="cylinder">Cylinder</option>
-     <option value="sphere">Sphere</option>
-    </select>
-   </div>
-
-   <div class="control">
-    <label id="sizeLabel" for="objectSize">Object Size: <span id="objectSizeValue">25</span> mm</label>
-    <input id="objectSize" type="range" min="5" max="60" value="25">
-   </div>
-  </div>
-
-  <button class="reset" id="resetExperiment">↻ RESET EXPERIMENT</button>
- </section>
-
- <section class="panel">
-  <h2 id="methodTitle">Experimental Method</h2>
-  <ol id="methodList" style="padding-left:22px">
-   <li>Find and note the least count of the given Vernier callipers.</li>
-   <li>Hold the wooden block gently between the external jaws.</li>
-   <li>Take measurements at three places for length, breadth and height.</li>
-   <li>Record the corrected readings and calculate the mean values.</li>
-  </ol>
- </section>
-
- <section class="panel">
-  <h2 id="theoryTitle">Theory & Calculations</h2>
-  <p id="theoryText">
-   Least count is the difference between one main scale division and one Vernier scale division.
-  </p>
-  <div class="formula" id="formula">
-   Least Count = (1 − n/N) × Main Scale Smallest Division<br>
-   Corrected Reading = Observed Reading + Zero Correction<br>
-   Wooden Block Volume = Length × Breadth × Height
-  </div>
- </section>
+  <section class="panel">
+    <h2 id="infoTitle">Practical Information</h2>
+    <p class="muted" id="infoText">
+      Practical instructions and apparatus will be added here.
+    </p>
+  </section>
 
 </main>
 
 <footer>
- PHYSICS LAB LK<br>
- Created & Developed by
- <strong>DULEN SATHMIRA</strong>
- © 2026 PHYSICS LAB LK. All Rights Reserved.
+  Created &amp; Developed by DULEN SATHMIRA<br>
+  © 2026 PHYSICS LAB LK. All Rights Reserved.
 </footer>
 
-<script src="js/vernier.js"></script>
+<script src="js/practicals.js"></script>
 <script>
+const params = new URLSearchParams(window.location.search);
+const practicalId = params.get("id");
+
+const practical = window.getPhysicsPractical
+  ? window.getPhysicsPractical(practicalId)
+  : null;
+
 const $ = id => document.getElementById(id);
-const lab = window.PHYSICS_Vernier;
 
-let language = "en";
-let activity = "wood";
+let sinhala = false;
 
-const activityText = {
- en: {
-  wood:"Measure the length, breadth and height of the wooden block at three different places.",
-  tube:"Measure two perpendicular external diameters, two perpendicular internal diameters and the length at three equally spaced positions.",
-  sphere:"Measure two perpendicular diameters of the solid sphere.",
-  hollow:"Measure the internal diameter and the depth of the hollow cylinder. Take depth readings at three places."
- },
- si: {
-  wood:"ලී කුට්ටියේ දිග, පළල සහ උස ස්ථාන තුනකදී මැන බලන්න.",
-  tube:"PVC නළයේ බාහිර හා අභ්‍යන්තර විෂ්කම්භ එකිනෙකට ලම්බක දිශා දෙකකින් සහ දිග සමාන පරතර සහිත ස්ථාන තුනකින් මැන බලන්න.",
-  sphere:"ඝන ගෝලයේ එකිනෙකට ලම්බක විෂ්කම්භ දෙකක් මැන බලන්න.",
-  hollow:"හිස් සිලින්ඩරයේ අභ්‍යන්තර විෂ්කම්භය සහ ගැඹුර මැන බලන්න. ගැඹුර ස්ථාන තුනකදී මැනිය යුතුය."
- }
-};
+function renderPage(){
+  if(!practical){
+    $("practicalNumber").textContent = "PRACTICAL NOT FOUND";
+    $("practicalTitle").textContent = "Practical not found";
+    $("intro").textContent =
+      "Please return to the Practical Library and select a practical.";
+    $("apparatus-area").style.display = "none";
+    return;
+  }
 
-const translations = {
- si: {
-  title:"01 — වර්නියර් කැලිපරය භාවිතය",
-  subtitle:"මිනුම් ප්‍රායෝගිකය · NIE උසස් පෙළ භෞතික විද්‍යා ප්‍රායෝගික අත්පොත",
-  objectiveTitle:"පරීක්ෂණයේ අරමුණ",
-  objective:"විවිධ වස්තූන්ගේ මාන මැනීම සහ ඒවායේ පරිමාව සෙවීම සඳහා වර්නියර් කැලිපරය භාවිත කිරීම.",
-  materialsTitle:"අවශ්‍ය උපකරණ හා ද්‍රව්‍ය",
-  materials:["වර්නියර් කැලිපරය","ලී කුට්ටිය (ආසන්න වශයෙන් 2 × 4 × 6 cm)","PVC නළය (විෂ්කම්භය 1.3 cm පමණ, දිග 6 cm)","ඝන ගෝලය (විෂ්කම්භය 2 cm පමණ)","හිස් සිලින්ඩරය (ආකිමිඩීස් සිලින්ඩරය සහ බඳුන)"],
-  activityTitle:"පරීක්ෂණ ක්‍රියාකාරකම තෝරන්න",
-  instrumentName:"අන්තර්ක්‍රියාකාරී 2D උපකරණය",
-  modeLabel:"මිනුම් වර්ගය",
-  objectLabel:"වස්තුව",
-  sizeLabel:"වස්තුවේ ප්‍රමාණය",
-  finalLabel:"අවසාන පාඨාංකය",
-  msrLabel:"ප්‍රධාන පරිමාණ පාඨාංකය",
-  vsrLabel:"වර්නියර් පාඨාංකය",
-  lcLabel:"අවම මිනුම",
-  zeroLabel:"ශූන්‍ය නිවැරදි කිරීම",
-  measurementLabel:"මිනුම",
-  methodTitle:"පරීක්ෂණ ක්‍රමය",
-  theoryTitle:"සිද්ධාන්තය හා ගණනය කිරීම්",
-  theoryText:"අවම මිනුම යනු ප්‍රධාන පරිමාණයේ කුඩාම කොටස සහ වර්නියර් පරිමාණයේ එක් කොටසක් අතර වෙනසයි.",
-  formula:"අවම මිනුම = (1 − n/N) × ප්‍රධාන පරිමාණයේ කුඩාම කොටස<br>නිවැරදි පාඨාංකය = නිරීක්ෂිත පාඨාංකය + ශූන්‍ය නිවැරදි කිරීම<br>ලී කුට්ටියේ පරිමාව = දිග × පළල × උස",
-  methods:[
-   "ලබා දී ඇති වර්නියර් කැලිපරයේ අවම මිනුම සොයා සටහන් කරන්න.",
-   "ලී කුට්ටිය බාහිර හනු අතර මෘදුව තබන්න.",
-   "දිග, පළල සහ උස සඳහා ස්ථාන තුනකදී මිනුම් ගන්න.",
-   "නිවැරදි කළ පාඨාංක සටහන් කර මධ්‍යන්‍ය අගයන් සොයන්න."
-  ],
-  back:"← ප්‍රායෝගික ලැයිස්තුවට",
-  reset:"↻ පරීක්ෂණය නැවත සකසන්න",
-  activities:["01 · ලී කුට්ටිය","02 · PVC නළය","03 · ඝන ගෝලය","04 · හිස් සිලින්ඩරය"],
-  descriptions:["දිග, පළල සහ උස","බාහිර හා අභ්‍යන්තර විෂ්කම්භ","විෂ්කම්භය මැනීම","අභ්‍යන්තර විෂ්කම්භය හා ගැඹුර"],
-  modes:["බාහිර මිනුම","අභ්‍යන්තර මිනුම","ගැඹුර මැනීම"],
-  objects:["ලී කුට්ටිය","සිලින්ඩරය","ගෝලය"]
- },
- en: {
-  title:"01 — Usage of Vernier Callipers",
-  subtitle:"Measurement practical · NIE A/L Physics Practical Handbook",
-  objectiveTitle:"Experiment Objectives",
-  objective:"Use Vernier callipers to measure dimensions and determine the volumes of different objects.",
-  materialsTitle:"Materials & Apparatus",
-  materials:["Vernier callipers","Wooden block (about 2 × 4 × 6 cm)","PVC tubing (about 1.3 cm diameter, 6 cm long)","Solid sphere (about 2 cm diameter)","Hollow cylinder (Archimedes cylinder and bucket)"],
-  activityTitle:"Select an Experiment Activity",
-  instrumentName:"INTERACTIVE 2D INSTRUMENT",
-  modeLabel:"Measurement Type",
-  objectLabel:"Object",
-  sizeLabel:"Object Size",
-  finalLabel:"FINAL READING",
-  msrLabel:"Main Scale Reading",
-  vsrLabel:"Vernier Scale Reading",
-  lcLabel:"Least Count",
-  zeroLabel:"Zero Correction",
-  measurementLabel:"MEASUREMENT",
-  methodTitle:"Experimental Method",
-  theoryTitle:"Theory & Calculations",
-  theoryText:"Least count is the difference between one main scale division and one Vernier scale division.",
-  formula:"Least Count = (1 − n/N) × Main Scale Smallest Division<br>Corrected Reading = Observed Reading + Zero Correction<br>Wooden Block Volume = Length × Breadth × Height",
-  methods:[
-   "Find and note the least count of the given Vernier callipers.",
-   "Hold the wooden block gently between the external jaws.",
-   "Take measurements at three places for length, breadth and height.",
-   "Record the corrected readings and calculate the mean values."
-  ],
-  back:"← PRACTICAL LIBRARY",
-  reset:"↻ RESET EXPERIMENT",
-  activities:["01 · Wooden Block","02 · PVC Tubing","03 · Solid Sphere","04 · Hollow Cylinder"],
-  descriptions:["Length, breadth and height","External and internal diameters","Diameter measurement","Internal diameter and depth"],
-  modes:["External Measurement","Internal Measurement","Depth Measurement"],
-  objects:["Wooden Block","Cylinder","Sphere"]
- }
-};
+  $("practicalNumber").textContent =
+    "PRACTICAL " + practical.id;
 
-function renderLanguage(){
- const t=translations[language];
- document.documentElement.lang=language;
- $("languageBtn").textContent=language==="en"?"සිංහල":"English";
- $("pageTitle").textContent=t.title;
- $("pageSubtitle").textContent=t.subtitle;
- $("objectiveTitle").textContent=t.objectiveTitle;
- $("objective").textContent=t.objective;
- $("materialsTitle").textContent=t.materialsTitle;
- $("materials").innerHTML=t.materials.map(x=>`<div class="material">${x}</div>`).join("");
- $("activityTitle").textContent=t.activityTitle;
- $("instrumentName").textContent=t.instrumentName;
- $("modeLabel").textContent=t.modeLabel;
- $("objectLabel").textContent=t.objectLabel;
- $("finalLabel").textContent=t.finalLabel;
- $("msrLabel").textContent=t.msrLabel;
- $("vsrLabel").textContent=t.vsrLabel;
- $("lcLabel").textContent=t.lcLabel;
- $("zeroLabel").textContent=t.zeroLabel;
- $("measurementLabel").textContent=t.measurementLabel;
- $("methodTitle").textContent=t.methodTitle;
- $("theoryTitle").textContent=t.theoryTitle;
- $("theoryText").textContent=t.theoryText;
- $("formula").innerHTML=t.formula;
- $("methodList").innerHTML=t.methods.map(x=>`<li>${x}</li>`).join("");
- $("backLink").textContent=t.back;
- $("resetExperiment").textContent=t.reset;
- ["woodBtn","tubeBtn","sphereBtn","hollowBtn"].forEach((id,i)=>{
-  $(id).innerHTML=t.activities[i]+"<br><small>"+t.descriptions[i]+"</small>";
- });
- $("measurementMode").innerHTML=t.modes.map((x,i)=>
-  `<option value="${["external","internal","depth"][i]}">${x}</option>`
- ).join("");
- $("objectType").innerHTML=t.objects.map((x,i)=>
-  `<option value="${["block","cylinder","sphere"][i]}">${x}</option>`
- ).join("");
- renderActivity();
+  $("practicalTitle").textContent = practical.title;
+
+  $("intro").textContent = sinhala
+    ? "ඔබ තෝරාගත් ප්‍රායෝගික පරීක්ෂණය."
+    : "Selected Physics practical experiment.";
+
+  $("infoTitle").textContent = sinhala
+    ? "ප්‍රායෝගික තොරතුරු"
+    : "Practical Information";
+
+  $("infoText").textContent = sinhala
+    ? "මෙම පරීක්ෂණයට අදාළ උපකරණ, ක්‍රමය, මිනුම් සහ ගණනය කිරීම් ඊළඟ අදියරවලදී එකතු කරනු ලැබේ."
+    : "The apparatus, method, measurements and calculations for this experiment will be added in the next development stages.";
+
+  $("apparatusTitle").textContent = sinhala
+    ? "උපකරණ ආකෘතිය"
+    : "Apparatus Simulation";
+
+  $("simulationNote").textContent = sinhala
+    ? "මෙම පරීක්ෂණයට අදාළ අන්තර්ක්‍රියාකාරී ආකෘතිය සකස් කරමින් පවතී."
+    : "The interactive apparatus for this practical is being developed.";
+
+  $("apparatus-area").style.display =
+    practical.id === "1" ? "block" : "none";
+
+  $("languageBtn").textContent =
+    sinhala ? "English" : "සිංහල";
+
+  $("backBtn").textContent = sinhala
+    ? "← ප්‍රායෝගික ලැයිස්තුව"
+    : "← Practical Library";
+
+  document.documentElement.lang = sinhala ? "si" : "en";
+  document.title = practical.title + " | PHYSICS LAB LK";
 }
 
-function renderActivity(){
- $("activityDescription").textContent=activityText[language][activity];
- document.querySelectorAll(".activity").forEach(b=>{
-  b.classList.toggle("active",b.dataset.activity===activity);
- });
- if(lab){
-  if(activity==="wood"){lab.state.objectType="block";lab.state.mode="external";}
-  if(activity==="tube"){lab.state.objectType="cylinder";lab.state.mode="external";}
-  if(activity==="sphere"){lab.state.objectType="sphere";lab.state.mode="external";}
-  if(activity==="hollow"){lab.state.objectType="cylinder";lab.state.mode="internal";}
-  $("objectType").value=lab.state.objectType;
-  $("measurementMode").value=lab.state.mode;
-  lab.draw();
- }
-}
-
-document.querySelectorAll(".activity").forEach(btn=>{
- btn.addEventListener("click",()=>{
-  activity=btn.dataset.activity;
-  renderActivity();
- });
+$("languageBtn").addEventListener("click", () => {
+  sinhala = !sinhala;
+  renderPage();
 });
 
-$("languageBtn").addEventListener("click",()=>{
- language=language==="en"?"si":"en";
- renderLanguage();
-});
-
-if(lab){
- $("measurementMode").addEventListener("change",e=>{
-  lab.state.mode=e.target.value;
-  $("labMode").textContent=e.target.value.toUpperCase()+" MEASUREMENT";
-  lab.draw();
- });
- $("objectType").addEventListener("change",e=>{
-  lab.state.objectType=e.target.value;
-  lab.draw();
- });
- $("objectSize").addEventListener("input",e=>{
-  lab.state.objectSize=Number(e.target.value);
-  $("objectSizeValue").textContent=e.target.value;
-  lab.draw();
- });
- $("resetExperiment").addEventListener("click",()=>{
-  lab.reset();
-  $("objectSize").value=25;
-  $("objectSizeValue").textContent="25";
-  $("simulationStatus").textContent="READY";
- });
-}
-
-renderLanguage();
+renderPage();
 </script>
+
+<script src="js/vernier.js"></script>
+
 </body>
 </html>
