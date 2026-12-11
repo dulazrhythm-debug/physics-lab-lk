@@ -3,122 +3,626 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07111f">
 <title>Physics Practical | PHYSICS LAB LK</title>
 <style>
+:root{color-scheme:dark;--bg:#07111f;--panel:#101f33;--panel2:#0b192b;--line:#263d59;--blue:#55b7ff;--text:#edf5ff;--muted:#a4b7ce;--green:#65d6a1;--amber:#ffc66d}
 *{box-sizing:border-box}
-body{margin:0;background:#07111f;color:#eaf2ff;font-family:Arial,sans-serif}
-header{display:flex;justify-content:space-between;align-items:center;padding:16px;background:#0d1b2e;border-bottom:1px solid #203650}
-.logo{font-weight:bold;color:#55aaff}
-button,a{border:0;border-radius:8px;padding:10px 14px;background:#1478d4;color:white;text-decoration:none;cursor:pointer}
-main{width:min(1000px,94%);margin:25px auto}
-.panel{background:#101f33;border:1px solid #263c57;border-radius:14px;padding:20px;margin-bottom:18px}
-h1{font-size:25px;line-height:1.4}
-h2{font-size:18px;color:#70baff}
-.muted{color:#a8bad0;line-height:1.7}
-#vernierCanvas{width:100%;display:block;background:#091525;border:1px solid #29415f;border-radius:10px}
-#apparatus-area{display:none}
-footer{text-align:center;padding:25px 12px;color:#8295ad;font-size:12px}
+html{min-height:100%;background:var(--bg)}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#142b48 0%,var(--bg) 55%);color:var(--text);font-family:Arial,"Noto Sans Sinhala",sans-serif}
+button,select,input{font:inherit}
+button,a,select,input{touch-action:manipulation}
+.topbar{min-height:68px;padding:12px clamp(14px,4vw,42px);display:flex;align-items:center;justify-content:space-between;gap:12px;background:#0b192b;border-bottom:1px solid var(--line)}
+.brand{font-weight:800;letter-spacing:1.3px;color:var(--blue);font-size:15px}
+.top-actions{display:flex;align-items:center;gap:9px}
+.btn,.back{border:1px solid #315273;border-radius:10px;background:#142b45;color:var(--text);padding:10px 14px;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-height:42px}
+.btn.primary{background:#126db4;border-color:#258bd7}
+.btn:focus-visible,.back:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+main{width:min(1120px,94%);margin:24px auto 44px}
+.back{margin-bottom:16px}
+.panel{background:linear-gradient(145deg,#12243a,#0d1b2e);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,24px);margin-bottom:16px;box-shadow:0 12px 35px #0002}
+.kicker{color:var(--blue);font-size:11px;letter-spacing:1.8px;font-weight:700;margin:0 0 10px}
+h1{font-size:clamp(23px,4vw,34px);line-height:1.3;margin:0 0 10px}
+h2{font-size:18px;margin:0 0 14px}
+p{line-height:1.7}
+.muted{color:var(--muted);margin:0}
+#labPanel{padding:0;overflow:hidden}
+.lab-head{padding:18px 20px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.lab-head h2{margin:0}
+.status{font-size:11px;color:var(--green);letter-spacing:1px;font-weight:700}
+.canvas-wrap{padding:10px;background:#081525;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+canvas{display:block;width:100%;height:auto;min-height:220px;touch-action:pan-y}
+.control-area{padding:18px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.control{min-width:0}
+.control label{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:12px;margin-bottom:9px}
+.control select{width:100%;min-height:43px;background:#09182a;border:1px solid #35506e;border-radius:9px;color:var(--text);padding:9px}
+.control input[type=range]{width:100%;accent-color:var(--blue);min-height:30px}
+.readings{padding:0 18px 18px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.reading{background:#09182a;border:1px solid var(--line);border-radius:11px;padding:13px}
+.reading small{display:block;color:var(--muted);font-size:11px;line-height:1.4}
+.reading strong{display:block;color:var(--blue);font-size:clamp(16px,2.5vw,23px);margin-top:7px;overflow-wrap:anywhere}
+.explain{padding:0 18px 18px;color:var(--muted);font-size:13px;line-height:1.7}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.info-card{background:#0a192b;border:1px solid var(--line);border-radius:11px;padding:14px}
+.info-card h3{font-size:14px;margin:0 0 7px;color:var(--blue)}
+.info-card p{font-size:13px;color:var(--muted);margin:0}
+.coming{border:1px dashed #52708e;background:#0b1c30;border-radius:14px;padding:22px;text-align:center}
+.coming .symbol{font-size:34px;margin-bottom:8px}
+.coming h2{color:var(--amber);margin-bottom:8px}
+footer{text-align:center;padding:25px 12px 32px;border-top:1px solid var(--line);color:#8298b2;font-size:12px;line-height:1.9}
+footer strong{color:var(--blue);letter-spacing:1px}
+[hidden]{display:none!important}
+@media(max-width:760px){.control-area{grid-template-columns:repeat(2,minmax(0,1fr))}.readings{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:430px){main{width:94%;margin-top:15px}.topbar{min-height:60px}.brand{font-size:12px}.btn,.back{padding:9px 11px;font-size:13px}.control-area{padding:13px;gap:11px}.readings{padding:0 13px 13px;gap:8px}.reading{padding:11px}.info-grid{grid-template-columns:1fr}canvas{min-height:190px}}
 </style>
 </head>
 <body>
-
-<header>
-<div class="logo">PHYSICS LAB LK</div>
-<button id="languageBtn">සිංහල</button>
+<header class="topbar">
+  <div class="brand">PHYSICS LAB LK</div>
+  <div class="top-actions"><button class="btn" id="languageBtn" type="button">සිංහල</button></div>
 </header>
 
 <main>
-<a href="practice.html" id="backBtn">← Practical Library</a>
+  <a class="back" id="backBtn" href="practice.html">← Practical Library</a>
 
-<section class="panel">
-<p class="muted" id="practicalNumber">PRACTICAL</p>
-<h1 id="practicalTitle">Loading practical...</h1>
-<p class="muted" id="intro"></p>
-</section>
+  <section class="panel">
+    <p class="kicker" id="practicalNumber">PHYSICS PRACTICAL</p>
+    <h1 id="practicalTitle">Loading practical…</h1>
+    <p class="muted" id="intro">Interactive A/L Physics practical laboratory.</p>
+  </section>
 
-<section class="panel" id="apparatus-area">
-<h2 id="apparatusTitle">Apparatus Simulation</h2>
-<canvas id="vernierCanvas"></canvas>
-</section>
+  <section class="panel" id="labPanel" hidden>
+    <div class="lab-head">
+      <h2 id="apparatusTitle">Vernier Callipers Simulation</h2>
+      <span class="status" id="simulationStatus">READY</span>
+    </div>
+    <div class="canvas-wrap"><canvas id="vernierCanvas" width="1100" height="390" aria-label="Interactive Vernier callipers drawing"></canvas></div>
 
-<section class="panel">
-<h2 id="infoTitle">Practical Information</h2>
-<p class="muted" id="infoText"></p>
-</section>
+    <div class="control-area" id="controlArea">
+      <div class="control">
+        <label for="measurementMode" id="modeLabel">Measurement type</label>
+        <select id="measurementMode">
+          <option value="external">External</option>
+          <option value="internal">Internal</option>
+          <option value="depth">Depth</option>
+        </select>
+      </div>
+      <div class="control">
+        <label for="objectType" id="objectLabel">Object</label>
+        <select id="objectType">
+          <option value="block">Rectangular block</option>
+          <option value="cylinder">Cylinder</option>
+          <option value="sphere">Sphere</option>
+          <option value="tube">Hollow tube</option>
+        </select>
+      </div>
+      <div class="control">
+        <label for="objectSize"><span id="sizeLabel">Object size</span><span><b id="objectSizeValue">25.0</b> mm</span></label>
+        <input id="objectSize" type="range" min="5" max="60" step="0.1" value="25">
+      </div>
+      <div class="control">
+        <label for="zeroError" id="zeroLabel">Zero error</label>
+        <select id="zeroError">
+          <option value="0">0.00 mm</option>
+          <option value="0.1">+0.10 mm</option>
+          <option value="-0.1">−0.10 mm</option>
+          <option value="0.2">+0.20 mm</option>
+          <option value="-0.2">−0.20 mm</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="readings">
+      <div class="reading"><small id="mainScaleLabel">Main scale reading</small><strong id="mainScaleValue">25.00 mm</strong></div>
+      <div class="reading"><small id="vernierScaleLabel">Vernier scale reading</small><strong id="vernierScaleValue">0.00 mm</strong></div>
+      <div class="reading"><small id="observedLabel">Observed reading</small><strong id="observedValue">25.00 mm</strong></div>
+      <div class="reading"><small id="correctedLabel">Corrected reading</small><strong id="correctedValue">25.00 mm</strong></div>
+    </div>
+    <p class="explain" id="readingExplanation">Corrected reading = observed reading − zero error. Least count: 0.01 mm (demonstration setting).</p>
+    <div style="padding:0 18px 18px;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn primary" id="resetExperiment" type="button">↻ Reset experiment</button>
+    </div>
+  </section>
+
+  <section class="panel" id="comingSoon" hidden>
+    <div class="coming">
+      <div class="symbol">🔬</div>
+      <h2 id="comingTitle">Practical simulation coming soon</h2>
+      <p class="muted" id="comingText">The correct apparatus, method and interactive simulation for this practical are being prepared. Please check again in a future update.</p>
+    </div>
+  </section>
+
+  <section class="panel" id="infoPanel">
+    <h2 id="infoTitle">Practical information</h2>
+    <div class="info-grid">
+      <div class="info-card"><h3 id="aimTitle">Aim</h3><p id="aimText">Study the use of a Vernier callipers and measure dimensions accurately.</p></div>
+      <div class="info-card"><h3 id="principleTitle">Principle</h3><p id="principleText">Reading = main scale reading + (coinciding Vernier division × least count).</p></div>
+    </div>
+  </section>
 </main>
 
 <footer>
-Created &amp; Developed by DULEN SATHMIRA<br>
-© 2026 PHYSICS LAB LK. All Rights Reserved.
+  <strong>Created &amp; Developed by DULEN SATHMIRA</strong><br>
+  © 2026 PHYSICS LAB LK. All Rights Reserved.
 </footer>
 
 <script src="https://dulazrhythm-debug.github.io/physics-lab-lk/js/js/practicals.js?v=20261211"></script>
-
 <script>
-const $ = id => document.getElementById(id);
-const params = new URLSearchParams(location.search);
-const practicalId = params.get("id");
 
-let sinhala = false;
+(() => {
+  "use strict";
 
-function renderPage(){
+  const $ = id => document.getElementById(id);
+  const params = new URLSearchParams(window.location.search);
+  const practicalId = params.get("id");
+  let sinhala = false;
 
-const list = window.PHYSICS_PRACTICALS || [];
+  const LEAST_COUNT = 0.01;
+  const canvas = $("vernierCanvas");
+  const ctx = canvas.getContext("2d");
 
-const practical = list.find(p => String(p.id) === String(practicalId));
+  const state = {
+    mode: "external",
+    object: "block",
+    size: 25,
+    zero: 0
+  };
 
-if(!practical){
-$("practicalNumber").textContent = "PRACTICAL NOT FOUND";
-$("practicalTitle").textContent = "Practical not found";
-$("intro").textContent =
-"ID: " + practicalId +
-" | Data loaded: " + list.length +
-" | Function available: " +
-(typeof window.getPhysicsPractical);
-$("apparatus-area").style.display = "none";
-return;
-}
+  const translations = {
+    en: {
+      library: "← Practical Library",
+      language: "සිංහල",
+      intro: "Interactive A/L Physics practical laboratory.",
+      apparatus: "Vernier Callipers Simulation",
+      ready: "READY",
+      mode: "Measurement type",
+      object: "Object",
+      size: "Object size",
+      zero: "Zero error",
+      external: "External",
+      internal: "Internal",
+      depth: "Depth",
+      block: "Rectangular block",
+      cylinder: "Cylinder",
+      sphere: "Sphere",
+      tube: "Hollow tube",
+      main: "Main scale reading",
+      vernier: "Vernier scale reading",
+      observed: "Observed reading",
+      corrected: "Corrected reading",
+      explanation: "Corrected reading = observed reading − zero error. Least count: 0.01 mm (demonstration setting).",
+      reset: "↻ Reset experiment",
+      info: "Practical information",
+      aim: "Aim",
+      aimText: "Study the use of a Vernier callipers and measure dimensions accurately.",
+      principle: "Principle",
+      principleText: "Reading = main scale reading + (coinciding Vernier division × least count).",
+      comingTitle: "Practical simulation coming soon",
+      comingText: "The correct apparatus, method and interactive simulation for this practical are being prepared. Please check again in a future update.",
+      genericIntro: "You selected this Physics practical.",
+      notFound: "Practical not found",
+      notFoundText: "The practical ID is missing or is not available in the practical list.",
+      changed: "ADJUSTED"
+    },
 
-$("practicalNumber").textContent = "PRACTICAL " + practical.id;
-$("practicalTitle").textContent = practical.title;
+    si: {
+      library: "← ප්‍රායෝගික ලැයිස්තුව",
+      language: "English",
+      intro: "අ.පො.ස. උසස් පෙළ භෞතික විද්‍යා අන්තර්ක්‍රියාකාරී ප්‍රායෝගිකාගාරය.",
+      apparatus: "වර්නියර් කැලිපරය අනුකරණය",
+      ready: "සූදානම්",
+      mode: "මිනුම් වර්ගය",
+      object: "මනින වස්තුව",
+      size: "වස්තුවේ ප්‍රමාණය",
+      zero: "ශූන්‍ය දෝෂය",
+      external: "බාහිර මිනුම",
+      internal: "අභ්‍යන්තර මිනුම",
+      depth: "ගැඹුර මැනීම",
+      block: "සෘජුකෝණාස්‍රාකාර කුට්ටිය",
+      cylinder: "සිලින්ඩරය",
+      sphere: "ගෝලය",
+      tube: "හිස් නළය",
+      main: "ප්‍රධාන පරිමාණ කියවීම",
+      vernier: "වර්නියර් පරිමාණ කියවීම",
+      observed: "නිරීක්ෂිත කියවීම",
+      corrected: "නිවැරදි කළ කියවීම",
+      explanation: "නිවැරදි කළ කියවීම = නිරීක්ෂිත කියවීම − ශූන්‍ය දෝෂය. කුඩාම මිනුම: 0.01 mm (ආදර්ශ සැකසුමකි).",
+      reset: "↻ නැවත සකසන්න",
+      info: "ප්‍රායෝගික තොරතුරු",
+      aim: "අරමුණ",
+      aimText: "වර්නියර් කැලිපරය භාවිතය අධ්‍යයනය කර වස්තුවක මාන නිවැරදිව මැනීම.",
+      principle: "මූලධර්මය",
+      principleText: "කියවීම = ප්‍රධාන පරිමාණ කියවීම + (ගැළපෙන වර්නියර් බෙදුම් ගණන × කුඩාම මිනුම).",
+      comingTitle: "මෙම ප්‍රායෝගිකයේ අනුකරණය ඉදිරියේදී",
+      comingText: "මෙම ප්‍රායෝගිකයට අදාළ නිවැරදි උපකරණ, ක්‍රමවේදය සහ අන්තර්ක්‍රියාකාරී අනුකරණය සකස් කරමින් පවතී. ඉදිරි යාවත්කාලීනයකදී නැවත බලන්න.",
+      genericIntro: "ඔබ තෝරාගෙන ඇත්තේ මෙම භෞතික විද්‍යා ප්‍රායෝගිකයයි.",
+      notFound: "ප්‍රායෝගිකය හමු නොවීය",
+      notFoundText: "ප්‍රායෝගික අංකය නොමැති හෝ ලැයිස්තුවේ නොමැත.",
+      changed: "වෙනස් කරන ලදී"
+    }
+  };
 
-$("intro").textContent = sinhala
-? "ඔබ තෝරාගත් ප්‍රායෝගික පරීක්ෂණය."
-: "Selected Physics practical experiment.";
+  function t(key) {
+    return translations[sinhala ? "si" : "en"][key] || key;
+  }
 
-$("infoTitle").textContent = sinhala
-? "ප්‍රායෝගික තොරතුරු"
-: "Practical Information";
+  function updateLanguage() {
+    document.documentElement.lang = sinhala ? "si" : "en";
 
-$("infoText").textContent = sinhala
-? "මෙම පරීක්ෂණයට අදාළ උපකරණ, ක්‍රමය, මිනුම් සහ ගණනය කිරීම් ඉදිරියේදී එකතු කරනු ලැබේ."
-: "The apparatus, method, measurements and calculations will be added in the next development stages.";
+    $("languageBtn").textContent = t("language");
+    $("backBtn").textContent = t("library");
+    $("intro").textContent =
+      practicalId === "1" ? t("intro") : t("genericIntro");
 
-$("apparatusTitle").textContent = sinhala
-? "උපකරණ ආකෘතිය"
-: "Apparatus Simulation";
+    $("apparatusTitle").textContent = t("apparatus");
+    $("modeLabel").textContent = t("mode");
+    $("objectLabel").textContent = t("object");
+    $("sizeLabel").textContent = t("size");
+    $("zeroLabel").textContent = t("zero");
 
-$("apparatus-area").style.display =
-practical.id === "1" ? "block" : "none";
+    $("mainScaleLabel").textContent = t("main");
+    $("vernierScaleLabel").textContent = t("vernier");
+    $("observedLabel").textContent = t("observed");
+    $("correctedLabel").textContent = t("corrected");
 
-$("languageBtn").textContent = sinhala ? "English" : "සිංහල";
-$("backBtn").textContent = sinhala
-? "← ප්‍රායෝගික ලැයිස්තුව"
-: "← Practical Library";
+    $("readingExplanation").textContent = t("explanation");
+    $("resetExperiment").textContent = t("reset");
 
-document.documentElement.lang = sinhala ? "si" : "en";
-document.title = practical.title + " | PHYSICS LAB LK";
-}
+    $("infoTitle").textContent = t("info");
+    $("aimTitle").textContent = t("aim");
+    $("aimText").textContent = t("aimText");
+    $("principleTitle").textContent = t("principle");
+    $("principleText").textContent = t("principleText");
 
-$("languageBtn").addEventListener("click", () => {
-sinhala = !sinhala;
-renderPage();
-});
+    $("comingTitle").textContent = t("comingTitle");
+    $("comingText").textContent = t("comingText");
 
-renderPage();
+    const mode = $("measurementMode");
+    mode.options[0].textContent = t("external");
+    mode.options[1].textContent = t("internal");
+    mode.options[2].textContent = t("depth");
+
+    const object = $("objectType");
+    object.options[0].textContent = t("block");
+    object.options[1].textContent = t("cylinder");
+    object.options[2].textContent = t("sphere");
+    object.options[3].textContent = t("tube");
+  }
+
+  const list = Array.isArray(window.PHYSICS_PRACTICALS)
+    ? window.PHYSICS_PRACTICALS
+    : [];
+
+  const practical = list.find(
+    p => String(p.id) === String(practicalId)
+  );
+
+  if (!practical) {
+    $("practicalNumber").textContent = "PHYSICS PRACTICAL";
+    $("practicalTitle").textContent = t("notFound");
+    $("intro").textContent = t("notFoundText");
+    $("infoPanel").hidden = true;
+  } else {
+    $("practicalNumber").textContent = "PRACTICAL " + practical.id;
+
+    $("practicalTitle").textContent =
+      practical.id === "1"
+        ? "Usage of the Vernier callipers"
+        : (practical.title || "Physics practical");
+
+    $("labPanel").hidden = String(practical.id) !== "1";
+    $("comingSoon").hidden = String(practical.id) === "1";
+
+    if (String(practical.id) !== "1") {
+      $("intro").textContent = t("genericIntro");
+    }
+
+    document.title =
+      $("practicalTitle").textContent + " | PHYSICS LAB LK";
+  }
+
+  function roundedRect(x, y, w, h, r, fill, stroke) {
+    const rr = Math.min(r, w / 2, h / 2);
+
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rr);
+    ctx.arcTo(x + w, y + h, x, y + h, rr);
+    ctx.arcTo(x, y + h, x, y, rr);
+    ctx.arcTo(x, y, x + w, y, rr);
+
+    if (fill) {
+      ctx.fillStyle = fill;
+      ctx.fill();
+    }
+
+    if (stroke) {
+      ctx.strokeStyle = stroke;
+      ctx.stroke();
+    }
+  }
+
+  function draw() {
+    const W = 1100;
+    const H = 390;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = canvas.getBoundingClientRect();
+
+    if (!rect.width) return;
+
+    canvas.width = Math.round(rect.width * dpr);
+    canvas.height = Math.round((rect.width * H / W) * dpr);
+
+    ctx.setTransform(
+      canvas.width / W, 0,
+      0, canvas.height / H,
+      0, 0
+    );
+
+    ctx.clearRect(0, 0, W, H);
+
+    const bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, "#10233a");
+    bg.addColorStop(1, "#091525");
+
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    const scaleX = 135;
+    const scaleY = 220;
+    const scaleW = 790;
+    const pxPerMm = 13;
+
+    roundedRect(
+      scaleX, scaleY, scaleW, 36, 5,
+      "#b9c8d8", "#edf5ff"
+    );
+
+    ctx.fillStyle = "#dce8f5";
+    ctx.fillRect(scaleX, scaleY - 75, 18, 75);
+    ctx.fillRect(scaleX, scaleY + 36, 18, 72);
+
+    ctx.strokeStyle = "#15283d";
+    ctx.fillStyle = "#10243a";
+    ctx.lineWidth = 2;
+    ctx.font = "14px Arial";
+
+    for (let i = 0; i <= 60; i++) {
+      const x = scaleX + i * pxPerMm;
+      if (x > scaleX + scaleW) break;
+
+      const len =
+        i % 10 === 0 ? 27 :
+        i % 5 === 0 ? 19 : 11;
+
+      ctx.beginPath();
+      ctx.moveTo(x, scaleY);
+      ctx.lineTo(x, scaleY + len);
+      ctx.stroke();
+
+      if (i % 10 === 0) {
+        ctx.fillText(String(i), x - 5, scaleY + 56);
+      }
+    }
+
+    const travel = Math.max(0, Math.min(60, state.size));
+    const sliderX = scaleX + travel * pxPerMm + 35;
+
+    roundedRect(
+      sliderX, scaleY - 13, 18, 62, 4,
+      "#4c9ed7", "#a9dcff"
+    );
+
+    ctx.fillStyle = "#9ed7ff";
+
+    if (state.mode === "external") {
+      ctx.fillRect(sliderX, scaleY - 75, 17, 75);
+      ctx.fillRect(sliderX, scaleY + 36, 17, 72);
+    } else if (state.mode === "internal") {
+      ctx.fillRect(sliderX, scaleY - 75, 17, 42);
+      ctx.fillRect(sliderX, scaleY + 36, 17, 42);
+
+      ctx.fillRect(scaleX + 18, scaleY - 75, 14, 30);
+      ctx.fillRect(scaleX + 18, scaleY + 78, 14, 30);
+    } else {
+      ctx.fillRect(sliderX, scaleY + 36, 17, 72);
+      ctx.fillRect(scaleX + 18, scaleY + 36, 14, 72);
+
+      ctx.fillStyle = "#8bb6d8";
+      ctx.fillRect(sliderX + 4, scaleY + 49, 9, 95);
+    }
+
+    const objectW = state.size * pxPerMm;
+
+    if (state.mode === "external") {
+      if (state.object === "sphere") {
+        ctx.beginPath();
+        ctx.arc(
+          scaleX + 25 + objectW / 2,
+          scaleY + 18,
+          Math.max(9, Math.min(28, objectW / 2)),
+          0, Math.PI * 2
+        );
+        ctx.fillStyle = "#e5a85c";
+        ctx.fill();
+        ctx.strokeStyle = "#ffdda8";
+        ctx.stroke();
+      } else {
+        roundedRect(
+          scaleX + 20, scaleY - 37,
+          Math.max(18, objectW), 32, 5,
+          state.object === "cylinder" ? "#d69a55" : "#d8a66c",
+          "#ffe0ad"
+        );
+
+        if (state.object === "cylinder") {
+          ctx.strokeStyle = "#ffe0ad";
+          ctx.beginPath();
+          ctx.ellipse(
+            scaleX + 20 + objectW,
+            scaleY - 21, 7, 16, 0,
+            0, Math.PI * 2
+          );
+          ctx.stroke();
+        }
+      }
+    } else if (state.mode === "internal") {
+      roundedRect(
+        scaleX + 20, scaleY - 62,
+        Math.max(40, objectW), 52, 8,
+        "#183e59", "#67b9e8"
+      );
+
+      ctx.fillStyle = "#081525";
+      ctx.fillRect(
+        scaleX + 30, scaleY - 52,
+        Math.max(20, objectW - 20), 32
+      );
+    } else {
+      roundedRect(
+        scaleX + 20, scaleY + 45,
+        Math.max(40, objectW), 45, 4,
+        "#b77d43", "#f2c58c"
+      );
+
+      ctx.fillStyle = "#091525";
+      ctx.fillRect(
+        scaleX + 30, scaleY + 45,
+        Math.max(20, objectW - 20), 13
+      );
+    }
+
+    const vx = sliderX + 18;
+    const vy = scaleY + 84;
+
+    ctx.fillStyle = "#d9e9f7";
+    ctx.fillRect(vx, vy, 250, 25);
+
+    ctx.strokeStyle = "#1b3048";
+    ctx.lineWidth = 1;
+
+    for (let i = 0; i <= 10; i++) {
+      ctx.beginPath();
+      ctx.moveTo(vx + i * 23, vy);
+      ctx.lineTo(
+        vx + i * 23,
+        vy + (i % 5 === 0 ? 17 : 10)
+      );
+      ctx.stroke();
+    }
+
+    ctx.fillStyle = "#8fb4d5";
+    ctx.font = "bold 16px Arial";
+    ctx.fillText("VERNIER SCALE", vx, vy + 45);
+
+    ctx.fillStyle = "#d8eaff";
+    ctx.font = "bold 19px Arial";
+    ctx.fillText("MAIN SCALE", scaleX, scaleY - 100);
+
+    ctx.fillStyle = "#9eb4cc";
+    ctx.font = "15px Arial";
+
+    ctx.fillText(
+      state.mode === "external"
+        ? "External jaws"
+        : state.mode === "internal"
+        ? "Internal jaws"
+        : "Depth rod",
+      scaleX, 45
+    );
+
+    ctx.fillText("0", scaleX - 4, scaleY + 78);
+    ctx.fillText("mm", scaleX + scaleW + 8, scaleY + 24);
+
+    ctx.strokeStyle = "#58bdff";
+    ctx.setLineDash([6, 5]);
+    ctx.beginPath();
+    ctx.moveTo(sliderX, scaleY - 95);
+    ctx.lineTo(sliderX, scaleY + 145);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.fillStyle = "#58bdff";
+    ctx.font = "bold 17px Arial";
+    ctx.fillText(
+      "MOVING JAW",
+      Math.min(sliderX + 22, 850),
+      scaleY - 56
+    );
+  }
+
+  function updateReading() {
+    const measured = Number(state.size);
+    const main = Math.floor(measured * 10) / 10;
+    const vernier = Math.round((measured - main) * 100) / 100;
+    const observed = main + vernier;
+    const corrected = observed - state.zero;
+
+    $("objectSizeValue").textContent = measured.toFixed(1);
+    $("mainScaleValue").textContent = main.toFixed(2) + " mm";
+    $("vernierScaleValue").textContent = vernier.toFixed(2) + " mm";
+    $("observedValue").textContent = observed.toFixed(2) + " mm";
+    $("correctedValue").textContent = corrected.toFixed(2) + " mm";
+
+    draw();
+  }
+
+  if (practical && String(practical.id) === "1") {
+    $("measurementMode").addEventListener("change", e => {
+      state.mode = e.target.value;
+      $("simulationStatus").textContent = t("changed");
+      updateReading();
+    });
+
+    $("objectType").addEventListener("change", e => {
+      state.object = e.target.value;
+      $("simulationStatus").textContent = t("changed");
+      draw();
+    });
+
+    $("objectSize").addEventListener("input", e => {
+      state.size = Number(e.target.value);
+      $("simulationStatus").textContent = t("changed");
+      updateReading();
+    });
+
+    $("zeroError").addEventListener("change", e => {
+      state.zero = Number(e.target.value);
+      updateReading();
+    });
+
+    $("resetExperiment").addEventListener("click", () => {
+      state.mode = "external";
+      state.object = "block";
+      state.size = 25;
+      state.zero = 0;
+
+      $("measurementMode").value = "external";
+      $("objectType").value = "block";
+      $("objectSize").value = "25";
+      $("zeroError").value = "0";
+
+      $("simulationStatus").textContent = t("ready");
+      updateReading();
+    });
+
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(draw).observe(canvas.parentElement);
+    } else {
+      window.addEventListener("resize", draw);
+    }
+
+    updateReading();
+  }
+
+  $("languageBtn").addEventListener("click", () => {
+    sinhala = !sinhala;
+    updateLanguage();
+  });
+
+  updateLanguage();
+})();
 </script>
-
-<script src="js/vernier.js"></script>
 </body>
 </html>
