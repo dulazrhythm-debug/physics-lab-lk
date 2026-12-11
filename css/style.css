@@ -1,1 +1,318 @@
 
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #080f1e;
+  --surface: #111c30;
+  --surface2: #172740;
+  --blue: #38bdf8;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --border: #293b55;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+}
+
+.topbar {
+  height: 76px;
+  padding: 0 5%;
+  background: #0c1629;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.brand-icon {
+  width: 43px;
+  height: 43px;
+  border-radius: 12px;
+  background: var(--surface2);
+  color: var(--blue);
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+}
+
+.brand h1 {
+  font-size: 17px;
+  letter-spacing: 1px;
+}
+
+.brand h1 span {
+  color: var(--blue);
+}
+
+.brand small {
+  display: block;
+  font-size: 9px;
+  color: var(--muted);
+  margin-top: 5px;
+  letter-spacing: 1px;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+#languageBtn {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 10px 14px;
+  border-radius: 9px;
+}
+
+main {
+  width: 92%;
+  max-width: 1150px;
+  margin: auto;
+}
+
+.hero {
+  padding: 65px 0 45px;
+}
+
+.eyebrow {
+  color: var(--blue);
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+}
+
+.hero h2 {
+  font-size: clamp(34px, 6vw, 58px);
+  line-height: 1.13;
+  margin-bottom: 20px;
+}
+
+.hero h2 span {
+  color: var(--blue);
+}
+
+.hero p {
+  color: var(--muted);
+  max-width: 600px;
+  line-height: 1.7;
+}
+
+.experiment-section {
+  margin-bottom: 65px;
+}
+
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.section-title small {
+  color: var(--blue);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.section-title h2 {
+  margin: 9px 0;
+  font-size: 27px;
+}
+
+.section-title p {
+  color: var(--muted);
+}
+
+.live-status {
+  font-size: 10px;
+  color: #4ade80;
+}
+
+.lab-container {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.lab-toolbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 16px 20px;
+  background: #0d192d;
+  border-bottom: 1px solid var(--border);
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: var(--blue);
+  gap: 10px;
+}
+
+#labMode {
+  color: var(--muted);
+}
+
+.instrument-area {
+  width: 100%;
+  background: #101d31;
+  padding: 15px;
+  min-height: 260px;
+}
+
+#vernierCanvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: none;
+}
+
+.measurement-panel,
+.tool-controls {
+  padding: 22px;
+  border-top: 1px solid var(--border);
+}
+
+.measurement-heading {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+
+#simulationStatus {
+  color: #4ade80;
+}
+
+.main-reading {
+  background: #0a1729;
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 18px;
+}
+
+.main-reading small {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.main-reading strong {
+  display: block;
+  color: var(--blue);
+  font-size: 38px;
+  margin-top: 9px;
+}
+
+.main-reading strong span {
+  font-size: 16px;
+}
+
+.reading-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.reading-box {
+  padding: 15px;
+  background: var(--surface2);
+  border-radius: 10px;
+}
+
+.reading-box small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  margin-bottom: 9px;
+}
+
+.reading-box strong {
+  font-size: 15px;
+}
+
+.tool-controls h3 {
+  font-size: 17px;
+  margin-bottom: 16px;
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 35px 15px;
+  text-align: center;
+}
+
+footer h3 {
+  letter-spacing: 2px;
+}
+
+footer p {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 12px 0;
+}
+
+footer strong {
+  color: var(--blue);
+  letter-spacing: 2px;
+}
+
+footer small {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 15px;
+}
+
+@media (max-width: 600px) {
+  .topbar {
+    padding: 0 4%;
+  }
+
+  .brand h1 {
+    font-size: 14px;
+  }
+
+  main {
+    width: 94%;
+  }
+
+  .hero {
+    padding: 45px 0 35px;
+  }
+
+  .section-title {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .instrument-area {
+    padding: 7px;
+  }
+
+  .measurement-panel,
+  .tool-controls {
+    padding: 15px;
+  }
+
+  .main-reading strong {
+    font-size: 32px;
+  }
+}
