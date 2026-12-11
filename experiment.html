@@ -32,10 +32,7 @@ button,a{
   text-decoration:none;
   cursor:pointer;
 }
-main{
-  width:min(1000px,94%);
-  margin:25px auto;
-}
+main{width:min(1000px,94%);margin:25px auto}
 .panel{
   background:#101f33;
   border:1px solid #263c57;
@@ -54,12 +51,7 @@ h2{font-size:18px;color:#70baff}
   border-radius:10px;
 }
 #apparatus-area{display:none}
-footer{
-  text-align:center;
-  padding:25px 12px;
-  color:#8295ad;
-  font-size:12px;
-}
+footer{text-align:center;padding:25px 12px;color:#8295ad;font-size:12px}
 </style>
 </head>
 
@@ -71,32 +63,23 @@ footer{
 </header>
 
 <main>
-
   <a href="practice.html" id="backBtn">← Practical Library</a>
 
   <section class="panel">
     <p class="muted" id="practicalNumber">PRACTICAL</p>
     <h1 id="practicalTitle">Loading practical...</h1>
-    <p class="muted" id="intro">
-      Select a practical from the practical library.
-    </p>
+    <p class="muted" id="intro"></p>
   </section>
 
   <section class="panel" id="apparatus-area">
     <h2 id="apparatusTitle">Apparatus Simulation</h2>
     <canvas id="vernierCanvas"></canvas>
-    <p class="muted" id="simulationNote">
-      Interactive apparatus simulation.
-    </p>
   </section>
 
   <section class="panel">
     <h2 id="infoTitle">Practical Information</h2>
-    <p class="muted" id="infoText">
-      Practical instructions and apparatus will be added here.
-    </p>
+    <p class="muted" id="infoText"></p>
   </section>
-
 </main>
 
 <footer>
@@ -104,7 +87,9 @@ footer{
   © 2026 PHYSICS LAB LK. All Rights Reserved.
 </footer>
 
-<script src="js/practicals.js"></script>
+<!-- Correct practicals.js location -->
+<script src="js/js/practicals.js"></script>
+
 <script>
 const params = new URLSearchParams(window.location.search);
 const practicalId = params.get("id");
@@ -114,10 +99,10 @@ const practical = window.getPhysicsPractical
   : null;
 
 const $ = id => document.getElementById(id);
-
 let sinhala = false;
 
 function renderPage(){
+
   if(!practical){
     $("practicalNumber").textContent = "PRACTICAL NOT FOUND";
     $("practicalTitle").textContent = "Practical not found";
@@ -127,9 +112,7 @@ function renderPage(){
     return;
   }
 
-  $("practicalNumber").textContent =
-    "PRACTICAL " + practical.id;
-
+  $("practicalNumber").textContent = "PRACTICAL " + practical.id;
   $("practicalTitle").textContent = practical.title;
 
   $("intro").textContent = sinhala
@@ -141,23 +124,17 @@ function renderPage(){
     : "Practical Information";
 
   $("infoText").textContent = sinhala
-    ? "මෙම පරීක්ෂණයට අදාළ උපකරණ, ක්‍රමය, මිනුම් සහ ගණනය කිරීම් ඊළඟ අදියරවලදී එකතු කරනු ලැබේ."
-    : "The apparatus, method, measurements and calculations for this experiment will be added in the next development stages.";
+    ? "මෙම පරීක්ෂණයට අදාළ උපකරණ, ක්‍රමය, මිනුම් සහ ගණනය කිරීම් ඉදිරියේදී එකතු කරනු ලැබේ."
+    : "The apparatus, method, measurements and calculations will be added in the next development stages.";
 
   $("apparatusTitle").textContent = sinhala
     ? "උපකරණ ආකෘතිය"
     : "Apparatus Simulation";
 
-  $("simulationNote").textContent = sinhala
-    ? "මෙම පරීක්ෂණයට අදාළ අන්තර්ක්‍රියාකාරී ආකෘතිය සකස් කරමින් පවතී."
-    : "The interactive apparatus for this practical is being developed.";
-
   $("apparatus-area").style.display =
     practical.id === "1" ? "block" : "none";
 
-  $("languageBtn").textContent =
-    sinhala ? "English" : "සිංහල";
-
+  $("languageBtn").textContent = sinhala ? "English" : "සිංහල";
   $("backBtn").textContent = sinhala
     ? "← ප්‍රායෝගික ලැයිස්තුව"
     : "← Practical Library";
