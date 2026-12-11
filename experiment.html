@@ -5,153 +5,120 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Physics Practical | PHYSICS LAB LK</title>
-
 <style>
 *{box-sizing:border-box}
-body{
-  margin:0;
-  background:#07111f;
-  color:#eaf2ff;
-  font-family:Arial,sans-serif;
-}
-header{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:16px;
-  background:#0d1b2e;
-  border-bottom:1px solid #203650;
-}
+body{margin:0;background:#07111f;color:#eaf2ff;font-family:Arial,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px;background:#0d1b2e;border-bottom:1px solid #203650}
 .logo{font-weight:bold;color:#55aaff}
-button,a{
-  border:0;
-  border-radius:8px;
-  padding:10px 14px;
-  background:#1478d4;
-  color:white;
-  text-decoration:none;
-  cursor:pointer;
-}
+button,a{border:0;border-radius:8px;padding:10px 14px;background:#1478d4;color:white;text-decoration:none;cursor:pointer}
 main{width:min(1000px,94%);margin:25px auto}
-.panel{
-  background:#101f33;
-  border:1px solid #263c57;
-  border-radius:14px;
-  padding:20px;
-  margin-bottom:18px;
-}
+.panel{background:#101f33;border:1px solid #263c57;border-radius:14px;padding:20px;margin-bottom:18px}
 h1{font-size:25px;line-height:1.4}
 h2{font-size:18px;color:#70baff}
 .muted{color:#a8bad0;line-height:1.7}
-#vernierCanvas{
-  width:100%;
-  display:block;
-  background:#091525;
-  border:1px solid #29415f;
-  border-radius:10px;
-}
+#vernierCanvas{width:100%;display:block;background:#091525;border:1px solid #29415f;border-radius:10px}
 #apparatus-area{display:none}
 footer{text-align:center;padding:25px 12px;color:#8295ad;font-size:12px}
 </style>
 </head>
-
 <body>
 
 <header>
-  <div class="logo">PHYSICS LAB LK</div>
-  <button id="languageBtn">සිංහල</button>
+<div class="logo">PHYSICS LAB LK</div>
+<button id="languageBtn">සිංහල</button>
 </header>
 
 <main>
-  <a href="practice.html" id="backBtn">← Practical Library</a>
+<a href="practice.html" id="backBtn">← Practical Library</a>
 
-  <section class="panel">
-    <p class="muted" id="practicalNumber">PRACTICAL</p>
-    <h1 id="practicalTitle">Loading practical...</h1>
-    <p class="muted" id="intro"></p>
-  </section>
+<section class="panel">
+<p class="muted" id="practicalNumber">PRACTICAL</p>
+<h1 id="practicalTitle">Loading practical...</h1>
+<p class="muted" id="intro"></p>
+</section>
 
-  <section class="panel" id="apparatus-area">
-    <h2 id="apparatusTitle">Apparatus Simulation</h2>
-    <canvas id="vernierCanvas"></canvas>
-  </section>
+<section class="panel" id="apparatus-area">
+<h2 id="apparatusTitle">Apparatus Simulation</h2>
+<canvas id="vernierCanvas"></canvas>
+</section>
 
-  <section class="panel">
-    <h2 id="infoTitle">Practical Information</h2>
-    <p class="muted" id="infoText"></p>
-  </section>
+<section class="panel">
+<h2 id="infoTitle">Practical Information</h2>
+<p class="muted" id="infoText"></p>
+</section>
 </main>
 
 <footer>
-  Created &amp; Developed by DULEN SATHMIRA<br>
-  © 2026 PHYSICS LAB LK. All Rights Reserved.
+Created &amp; Developed by DULEN SATHMIRA<br>
+© 2026 PHYSICS LAB LK. All Rights Reserved.
 </footer>
 
-<!-- Correct practicals.js location -->
-<script src="js/js/practicals.js"></script>
+<script src="https://dulazrhythm-debug.github.io/physics-lab-lk/js/js/practicals.js?v=20261211"></script>
 
 <script>
-const params = new URLSearchParams(window.location.search);
+const $ = id => document.getElementById(id);
+const params = new URLSearchParams(location.search);
 const practicalId = params.get("id");
 
-const practical = window.getPhysicsPractical
-  ? window.getPhysicsPractical(practicalId)
-  : null;
-
-const $ = id => document.getElementById(id);
 let sinhala = false;
 
 function renderPage(){
 
-  if(!practical){
-    $("practicalNumber").textContent = "PRACTICAL NOT FOUND";
-    $("practicalTitle").textContent = "Practical not found";
-    $("intro").textContent =
-      "Please return to the Practical Library and select a practical.";
-    $("apparatus-area").style.display = "none";
-    return;
-  }
+const list = window.PHYSICS_PRACTICALS || [];
 
-  $("practicalNumber").textContent = "PRACTICAL " + practical.id;
-  $("practicalTitle").textContent = practical.title;
+const practical = list.find(p => String(p.id) === String(practicalId));
 
-  $("intro").textContent = sinhala
-    ? "ඔබ තෝරාගත් ප්‍රායෝගික පරීක්ෂණය."
-    : "Selected Physics practical experiment.";
+if(!practical){
+$("practicalNumber").textContent = "PRACTICAL NOT FOUND";
+$("practicalTitle").textContent = "Practical not found";
+$("intro").textContent =
+"ID: " + practicalId +
+" | Data loaded: " + list.length +
+" | Function available: " +
+(typeof window.getPhysicsPractical);
+$("apparatus-area").style.display = "none";
+return;
+}
 
-  $("infoTitle").textContent = sinhala
-    ? "ප්‍රායෝගික තොරතුරු"
-    : "Practical Information";
+$("practicalNumber").textContent = "PRACTICAL " + practical.id;
+$("practicalTitle").textContent = practical.title;
 
-  $("infoText").textContent = sinhala
-    ? "මෙම පරීක්ෂණයට අදාළ උපකරණ, ක්‍රමය, මිනුම් සහ ගණනය කිරීම් ඉදිරියේදී එකතු කරනු ලැබේ."
-    : "The apparatus, method, measurements and calculations will be added in the next development stages.";
+$("intro").textContent = sinhala
+? "ඔබ තෝරාගත් ප්‍රායෝගික පරීක්ෂණය."
+: "Selected Physics practical experiment.";
 
-  $("apparatusTitle").textContent = sinhala
-    ? "උපකරණ ආකෘතිය"
-    : "Apparatus Simulation";
+$("infoTitle").textContent = sinhala
+? "ප්‍රායෝගික තොරතුරු"
+: "Practical Information";
 
-  $("apparatus-area").style.display =
-    practical.id === "1" ? "block" : "none";
+$("infoText").textContent = sinhala
+? "මෙම පරීක්ෂණයට අදාළ උපකරණ, ක්‍රමය, මිනුම් සහ ගණනය කිරීම් ඉදිරියේදී එකතු කරනු ලැබේ."
+: "The apparatus, method, measurements and calculations will be added in the next development stages.";
 
-  $("languageBtn").textContent = sinhala ? "English" : "සිංහල";
-  $("backBtn").textContent = sinhala
-    ? "← ප්‍රායෝගික ලැයිස්තුව"
-    : "← Practical Library";
+$("apparatusTitle").textContent = sinhala
+? "උපකරණ ආකෘතිය"
+: "Apparatus Simulation";
 
-  document.documentElement.lang = sinhala ? "si" : "en";
-  document.title = practical.title + " | PHYSICS LAB LK";
+$("apparatus-area").style.display =
+practical.id === "1" ? "block" : "none";
+
+$("languageBtn").textContent = sinhala ? "English" : "සිංහල";
+$("backBtn").textContent = sinhala
+? "← ප්‍රායෝගික ලැයිස්තුව"
+: "← Practical Library";
+
+document.documentElement.lang = sinhala ? "si" : "en";
+document.title = practical.title + " | PHYSICS LAB LK";
 }
 
 $("languageBtn").addEventListener("click", () => {
-  sinhala = !sinhala;
-  renderPage();
+sinhala = !sinhala;
+renderPage();
 });
 
 renderPage();
 </script>
 
 <script src="js/vernier.js"></script>
-
 </body>
 </html>
