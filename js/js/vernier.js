@@ -1,224 +1,347 @@
 
 (() => {
-  "use strict";
-
   const canvas = document.getElementById("vernierCanvas");
   const ctx = canvas.getContext("2d");
 
+  canvas.width = 1000;
+  canvas.height = 390;
+
   const state = {
-    jawPosition: 300,
-    dragging: false,
-    lastX: 0,
+    jawPosition: 285,
     objectType: "cylinder",
     objectSize: 25,
     mode: "external"
   };
 
-  const W = 1000;
-  const H = 390;
-  const MAIN_START = 65;
-  const PX_PER_MM = 10;
-  const MAIN_LENGTH = 850;
-  const ZERO_X = MAIN_START + state.jawPosition;
+  const FIXED_X = 160;
+  const PIXELS_PER_MM = 5;
+  const LEAST_COUNT = 0.1;
 
-  canvas.width = W;
-  canvas.height = H;
+  let lastObjectSize = state.objectSize;
+  let dragging = false;
 
-  function roundRect(x, y, w, h, r, fill, stroke) {
+  const $ = id => document.getElementById(id);
+
+  function gradient(x1, y1, x2, y2, stops) {
+    const g = ctx.createLinearGradient(x1, y1, x2, y2);
+    stops.forEach(s => g.addColorStop(s[0], s[1]));
+    return g;
+  }
+
+  function roundedRect(x, y, w, h, r, fill) {
     ctx.beginPath();
     ctx.roundRect(x, y, w, h, r);
     ctx.fillStyle = fill;
     ctx.fill();
-    if (stroke) {
-      ctx.strokeStyle = stroke;
-      ctx.lineWidth = 2;
+  }
+
+  function drawBackground() {
+    ctx.fillStyle = "#101b2c";
+    ctx.fillRect(0, 0, 1000, 390);
+
+    ctx.strokeStyle = "rgba(120,160,210,0.07)";
+    ctx.lineWidth = 1;
+
+    for (let x = 0; x < 1000; x += 25) {
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, 390);
+      ctx.stroke();
+    }
+
+    for (let y = 0; y < 390; y += 25) {
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(1000, y);
       ctx.stroke();
     }
   }
 
-  function drawMetal(x, y, w, h, radius = 4) {
-    const gradient = ctx.createLinearGradient(x, y, x, y + h);
-    gradient.addColorStop(0, "#e2e8f0");
-    gradient.addColorStop(0.25, "#64748b");
-    gradient.addColorStop(0.5, "#cbd5e1");
-    gradient.addColorStop(0.75, "#475569");
-    gradient.addColorStop(1, "#94a3b8");
+  function drawBeam() {
+    roundedRect(
+      125, 225, 800, 37, 5,
+      gradient(0, 225, 0, 262, [
+        [0, "#e4eaf0"],
+        [0.25, "#8999aa"],
+        [0.55, "#d8e0e8"],
+        [1, "#65788c"]
+      ])
+    );
 
-    roundRect(x, y, w, h, radius, gradient, "#334155");
-  }
+    ctx.fillStyle = "#28394d";
+    ctx.fillRect(125, 258, 800, 4);
 
-  function drawMainScale() {
-    const x = MAIN_START;
-    const y = 165;
+    // Main scale
+    ctx.strokeStyle = "#142335";
+    ctx.fillStyle = "#142335";
+    ctx.lineWidth = 1;
 
-    drawMetal(x, y, MAIN_LENGTH, 30);
+    for (let i = 0; i <= 140; i++) {
+      const x = FIXED_X + i * PIXELS_PER_MM;
+      if (x > 920) break;
 
-    ctx.font = "13px Arial";
-    ctx.fillStyle = "#0f172a";
-    ctx.textAlign = "center";
-
-    for (let i = 0; i <= 80; i++) {
-      const px = x + i * PX_PER_MM;
-      const length = i % 10 === 0 ? 23 :
-                     i % 5 === 0 ? 16 : 9;
+      const tickHeight = i % 10 === 0 ? 19 : i % 5 === 0 ? 13 : 7;
 
       ctx.beginPath();
-      ctx.moveTo(px, y);
-      ctx.lineTo(px, y + length);
-      ctx.strokeStyle = "#111827";
-      ctx.lineWidth = 1.3;
+      ctx.moveTo(x, 225);
+      ctx.lineTo(x, 225 + tickHeight);
       ctx.stroke();
 
       if (i % 10 === 0) {
-        ctx.fillText(String(i / 10), px, y + 44);
+        ctx.font = "11px Arial";
+        ctx.textAlign = "center";
+        ctx.fillText(String(i), x, 218);
       }
     }
+
+    ctx.font = "bold 11px Arial";
+    ctx.fillText("MAIN SCALE (mm)", 850, 215);
   }
 
   function drawObject() {
-    const x = state.jawPosition - state.objectSize * PX_PER_MM;
-    const y = 125;
-    const width = state.objectSize * PX_PER_MM;
+    const x1 = FIXED_X + 9;
+    const x2 = state.jawPosition - 9;
+    const width = Math.max(8, x2 - x1);
 
     if (state.objectType === "cylinder") {
-      const gradient = ctx.createLinearGradient(x, y, x, y + 70);
-      gradient.addColorStop(0, "#38bdf8");
-      gradient.addColorStop(0.5, "#0369a1");
-      gradient.addColorStop(1, "#0c4a6e");
+      ctx.fillStyle = "#b6c4d2";
+      ctx.fillRect(x1, 285, width, 31);
 
-      roundRect(x, y, width, 70, 8, gradient, "#7dd3fc");
-    }
-
-    if (state.objectType === "block") {
-      roundRect(x, y, width, 70, 2, "#64748b", "#cbd5e1");
-    }
-
-    if (state.objectType === "sphere") {
+      ctx.fillStyle = "#eaf2f8";
       ctx.beginPath();
-      ctx.ellipse(x + width / 2, y + 35, width / 2, 35, 0, 0, Math.PI * 2);
-      ctx.fillStyle = "#38bdf8";
+      ctx.ellipse(x1, 300.5, 6, 15.5, 0, 0, Math.PI * 2);
       ctx.fill();
-      ctx.strokeStyle = "#bae6fd";
-      ctx.stroke();
+
+      ctx.fillStyle = "#71869b";
+      ctx.beginPath();
+      ctx.ellipse(x2, 300.5, 6, 15.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (state.objectType === "sphere") {
+      const radius = Math.max(10, Math.min(width / 2, 32));
+
+      const g = gradient(x1, 275, x2, 325, [
+        [0, "#f2f6fb"],
+        [0.4, "#819bb4"],
+        [1, "#344c68"]
+      ]);
+
+      ctx.beginPath();
+      ctx.ellipse((x1 + x2) / 2, 300, radius, radius, 0, 0, Math.PI * 2);
+      ctx.fillStyle = g;
+      ctx.fill();
+    } else {
+      ctx.fillStyle = "#8fa9c0";
+      ctx.fillRect(x1, 280, width, 40);
+      ctx.strokeStyle = "#d7e4ef";
+      ctx.strokeRect(x1, 280, width, 40);
     }
   }
 
-  function drawFixedJaw() {
-    drawMetal(45, 115, 20, 125);
-    drawMetal(45, 115, 100, 12);
-    drawMetal(45, 228, 100, 12);
+  function drawJaws() {
+    const x = state.jawPosition;
 
-    ctx.fillStyle = "#0f172a";
-    ctx.font = "12px Arial";
-    ctx.fillText("FIXED JAW", 85, 265);
-  }
+    // Fixed jaw
+    roundedRect(
+      145, 250, 30, 105, 4,
+      gradient(145, 0, 175, 0, [
+        [0, "#6d8298"],
+        [0.5, "#e1e9f0"],
+        [1, "#60758a"]
+      ])
+    );
 
-  function drawMovingJaw() {
-    const x = MAIN_START + state.jawPosition;
+    roundedRect(160, 250, 15, 91, 2, "#b8c7d5");
 
-    drawMetal(x - 10, 150, 22, 80);
-    drawMetal(x - 10, 115, 10, 45);
-    drawMetal(x - 10, 230, 10, 45);
+    // Movable jaw body
+    roundedRect(
+      x - 15, 250, 31, 105, 4,
+      gradient(x - 15, 0, x + 16, 0, [
+        [0, "#60758a"],
+        [0.5, "#e1e9f0"],
+        [1, "#71869b"]
+      ])
+    );
 
-    ctx.fillStyle = "#0f172a";
-    ctx.font = "12px Arial";
-    ctx.textAlign = "center";
-    ctx.fillText("MOVING JAW", x, 290);
-  }
+    roundedRect(x - 15, 250, 15, 91, 2, "#cbd7e2");
 
-  function drawVernierScale() {
-    const x = MAIN_START + state.jawPosition - 10;
-    const y = 225;
+    // Jaw tips
+    ctx.fillStyle = "#eaf0f5";
+    ctx.fillRect(160, 250, 15, 5);
+    ctx.fillRect(x - 15, 250, 15, 5);
 
-    drawMetal(x - 5, y, 155, 34);
+    // Movable jaw grip
+    roundedRect(x - 22, 340, 45, 10, 3, "#405b78");
 
-    ctx.strokeStyle = "#111827";
-    ctx.fillStyle = "#111827";
-    ctx.font = "10px Arial";
+    // Vernier scale
+    roundedRect(
+      x, 267, 190, 34, 3,
+      gradient(0, 267, 0, 301, [
+        [0, "#d8e2eb"],
+        [1, "#879bad"]
+      ])
+    );
+
+    ctx.strokeStyle = "#17283b";
+    ctx.lineWidth = 1;
 
     for (let i = 0; i <= 10; i++) {
-      const px = x + i * 10;
+      const vx = x + i * PIXELS_PER_MM * 0.9;
 
       ctx.beginPath();
-      ctx.moveTo(px, y);
-      ctx.lineTo(px, y + (i % 5 === 0 ? 19 : 12));
+      ctx.moveTo(vx, 267);
+      ctx.lineTo(vx, i % 5 === 0 ? 287 : 279);
       ctx.stroke();
 
       if (i % 5 === 0) {
-        ctx.fillText(String(i), px, y + 30);
+        ctx.fillStyle = "#17283b";
+        ctx.font = "10px Arial";
+        ctx.textAlign = "center";
+        ctx.fillText(String(i), vx, 297);
       }
     }
+
+    ctx.fillStyle = "#d8e2eb";
+    ctx.font = "bold 11px Arial";
+    ctx.textAlign = "left";
+    ctx.fillText("VERNIER", x + 100, 292);
   }
 
-  function drawLabels() {
-    ctx.textAlign = "left";
-    ctx.fillStyle = "#38bdf8";
-    ctx.font = "bold 15px Arial";
-    ctx.fillText("MAIN SCALE", 65, 145);
-    ctx.fillText("VERNIER SCALE", 65, 320);
+  function calculateReading() {
+    const rawReading = (state.jawPosition - FIXED_X) / PIXELS_PER_MM;
 
-    ctx.fillStyle = "#94a3b8";
-    ctx.font = "12px Arial";
-    ctx.fillText("DRAG THE MOVING JAW", 700, 350);
+    const reading = Math.max(
+      0,
+      Math.round(rawReading / LEAST_COUNT) * LEAST_COUNT
+    );
+
+    const msr = Math.floor(reading + 0.00001);
+    const vsr = Math.round((reading - msr) / LEAST_COUNT);
+
+    return {
+      reading,
+      msr,
+      vsr,
+      correction: 0
+    };
+  }
+
+  function updateReadings() {
+    const r = calculateReading();
+    const final = r.reading + r.correction;
+
+    $("finalReading").innerHTML =
+      `${final.toFixed(2)} <span>mm</span>`;
+
+    $("mainScaleReading").textContent =
+      `${r.msr.toFixed(2)} mm`;
+
+    $("vernierScaleReading").textContent =
+      `${(r.vsr * LEAST_COUNT).toFixed(2)} mm`;
+
+    $("leastCount").textContent = "0.10 mm";
+    $("zeroCorrection").textContent =
+      `${r.correction.toFixed(2)} mm`;
   }
 
   function draw() {
-    ctx.clearRect(0, 0, W, H);
+    // Detect changes made using the object-size slider
+    if (state.objectSize !== lastObjectSize) {
+      state.jawPosition =
+        FIXED_X + Number(state.objectSize) * PIXELS_PER_MM;
 
-    ctx.fillStyle = "#101d31";
-    ctx.fillRect(0, 0, W, H);
+      lastObjectSize = state.objectSize;
+    }
 
+    state.jawPosition = Math.max(
+      FIXED_X,
+      Math.min(850, state.jawPosition)
+    );
+
+    drawBackground();
+    drawBeam();
     drawObject();
-    drawMainScale();
-    drawFixedJaw();
-    drawMovingJaw();
-    drawVernierScale();
-    drawLabels();
+    drawJaws();
+    updateReadings();
   }
 
-  function pointerX(event) {
+  function reset() {
+    state.jawPosition =
+      FIXED_X + Number(state.objectSize) * PIXELS_PER_MM;
+
+    lastObjectSize = state.objectSize;
+    state.mode = "external";
+    state.objectType = "cylinder";
+
+    draw();
+  }
+
+  function pointerPosition(event) {
     const rect = canvas.getBoundingClientRect();
-    return (event.clientX - rect.left) * W / rect.width;
+
+    return {
+      x: (event.clientX - rect.left) * canvas.width / rect.width,
+      y: (event.clientY - rect.top) * canvas.height / rect.height
+    };
   }
 
   canvas.addEventListener("pointerdown", event => {
-    state.dragging = true;
-    state.lastX = pointerX(event);
-    canvas.setPointerCapture(event.pointerId);
+    const p = pointerPosition(event);
+
+    if (
+      p.x >= state.jawPosition - 28 &&
+      p.x <= state.jawPosition + 28 &&
+      p.y >= 225 &&
+      p.y <= 360
+    ) {
+      dragging = true;
+      canvas.setPointerCapture(event.pointerId);
+    }
   });
 
   canvas.addEventListener("pointermove", event => {
-    if (!state.dragging) return;
+    if (!dragging) return;
 
-    const x = pointerX(event);
-    const delta = x - state.lastX;
+    const p = pointerPosition(event);
 
     state.jawPosition = Math.max(
-      100,
-      Math.min(700, state.jawPosition + delta)
+      FIXED_X,
+      Math.min(850, p.x)
     );
 
-    state.lastX = x;
+    // Keep the slider synchronized with the jaw
+    state.objectSize = Math.round(
+      ((state.jawPosition - FIXED_X) / PIXELS_PER_MM) * 10
+    ) / 10;
+
+    const slider = $("objectSize");
+    if (slider) {
+      slider.value = Math.max(
+        Number(slider.min),
+        Math.min(Number(slider.max), state.objectSize)
+      );
+    }
+
+    const sizeLabel = $("objectSizeValue");
+    if (sizeLabel) {
+      sizeLabel.textContent = state.objectSize;
+    }
+
+    lastObjectSize = state.objectSize;
     draw();
   });
 
   canvas.addEventListener("pointerup", () => {
-    state.dragging = false;
+    dragging = false;
   });
 
   canvas.addEventListener("pointercancel", () => {
-    state.dragging = false;
+    dragging = false;
   });
-
-  window.addEventListener("resize", draw);
 
   window.PHYSICS_Vernier = {
     state,
     draw,
-    reset() {
-      state.jawPosition = 300;
-      draw();
-    }
+    reset
   };
 
   draw();
