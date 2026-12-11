@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080f1e">
+  <title>PHYSICS LAB LK | Dulen Sathmira</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <a class="brand" href="#">
+      <div class="brand-icon">⚛</div>
+      <div>
+        <h1>PHYSICS LAB <span>LK</span></h1>
+        <small>VIRTUAL PHYSICS LABORATORY</small>
+      </div>
+    </a>
+
+    <button id="languageBtn">සිංහල / EN</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">ADVANCED LEVEL PHYSICS</div>
+      <h2>Welcome to<br><span>Virtual Physics Lab</span></h2>
+      <p id="welcomeText">
+        Experience real physics experiments in an interactive virtual laboratory.
+      </p>
+    </section>
+
+    <section class="experiment-section">
+      <div class="section-title">
+        <div>
+          <small>EXPERIMENT 01</small>
+          <h2>Vernier Calipers</h2>
+          <p>වර්නියර් කැලිපරය</p>
+        </div>
+        <span class="live-status">● VIRTUAL LAB</span>
+      </div>
+
+      <div id="vernierLab" class="lab-container">
+
+        <div class="lab-toolbar">
+          <span>VERNIER CALIPERS</span>
+          <span id="labMode">EXTERNAL MEASUREMENT</span>
+        </div>
+
+        <div id="instrumentArea" class="instrument-area">
+          <canvas id="vernierCanvas"
+                  aria-label="Interactive Vernier caliper simulation">
+          </canvas>
+        </div>
+
+        <div class="measurement-panel">
+          <div class="measurement-heading">
+            <span>MEASUREMENT / මිනුම</span>
+            <span id="simulationStatus">READY</span>
+          </div>
+
+          <div class="main-reading">
+            <small>FINAL READING</small>
+            <strong id="finalReading">0.00 <span>mm</span></strong>
+          </div>
+
+          <div class="reading-grid">
+            <div class="reading-box">
+              <small>Main Scale Reading</small>
+              <strong id="mainScaleReading">0.00 mm</strong>
+            </div>
+            <div class="reading-box">
+              <small>Vernier Scale Reading</small>
+              <strong id="vernierScaleReading">0.00 mm</strong>
+            </div>
+            <div class="reading-box">
+              <small>Least Count</small>
+              <strong id="leastCount">0.10 mm</strong>
+            </div>
+            <div class="reading-box">
+              <small>Zero Correction</small>
+              <strong id="zeroCorrection">0.00 mm</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="tool-controls">
+          <h3>Experiment Controls</h3>
+          <div id="controlArea"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <footer>
+      <h3>PHYSICS LAB LK</h3>
+      <p>Created & Developed by</p>
+      <strong>DULEN SATHMIRA</strong>
+      <small>© 2026 PHYSICS LAB LK. All Rights Reserved.</small>
+    </footer>
+  </main>
+
+  <script src="js/vernier.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
