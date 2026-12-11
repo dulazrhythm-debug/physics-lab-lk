@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Practice Library | PHYSICS LAB LK</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#080e1a;color:#eef4ff;font-family:Arial,sans-serif}
+header{padding:20px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #26344a}
+.brand{font-weight:bold;letter-spacing:1px}
+.brand span{color:#579dff}
+button{cursor:pointer}
+#lang{background:#15243a;color:white;border:1px solid #354b68;border-radius:8px;padding:10px 15px}
+main{max-width:1150px;margin:auto;padding:35px 20px}
+.back{color:#77afff;text-decoration:none;font-size:13px}
+h1{font-size:32px;margin:22px 0 10px}
+.sub{color:#91a2bb;line-height:1.7;margin-bottom:25px}
+.search{width:100%;padding:15px;background:#111e30;border:1px solid #293b54;border-radius:10px;color:white;margin-bottom:20px;font-size:15px}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:25px}
+.filters button{padding:10px 15px;border:1px solid #2a3c55;border-radius:20px;background:#111e30;color:#b8c8dc}
+.filters button.active{background:#2868bd;color:white;border-color:#4b94ee}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:15px}
+.card{background:#111c2d;border:1px solid #263850;border-radius:13px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.number{color:#65a9ff;font-size:12px;letter-spacing:1px}
+.card h3{font-size:17px;line-height:1.5}
+.category{font-size:11px;color:#8da5c4}
+.start{display:block;text-align:center;text-decoration:none;color:white;background:#245eac;padding:12px;border-radius:8px;margin-top:auto;font-weight:bold;font-size:12px}
+.start:hover{background:#347bd3}
+footer{text-align:center;border-top:1px solid #26344a;padding:25px;color:#8292a9;font-size:12px;line-height:2}
+footer strong{display:block;color:#8bbaff;letter-spacing:2px}
+#count{color:#8da5c4;font-size:13px;margin-bottom:15px}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">⚛ PHYSICS LAB <span>LK</span></div>
+ <button id="lang">සිංහල</button>
+</header>
+
+<main>
+ <a class="back" href="index.html">← HOME</a>
+ <h1 id="heading">Practical Library</h1>
+ <p class="sub" id="intro">Explore the Sri Lankan A/L Physics practical experiments based on the NIE Practical Handbook.</p>
+
+ <input class="search" id="search" placeholder="Search practicals or instruments...">
+
+ <div class="filters" id="filters">
+  <button class="active" data-group="all">All Practicals</button>
+  <button data-group="measurement">Measurement</button>
+  <button data-group="mechanics">Mechanics</button>
+  <button data-group="waves">Waves & Light</button>
+  <button data-group="thermal">Thermal Physics</button>
+  <button data-group="electricity">Electricity</button>
+  <button data-group="matter">Properties of Matter</button>
+ </div>
+
+ <div id="count"></div>
+ <div class="grid" id="grid"></div>
+</main>
+
+<footer>
+ PHYSICS LAB LK
+ Created & Developed by
+ <strong>DULEN SATHMIRA</strong>
+ © 2026 PHYSICS LAB LK. All Rights Reserved.
+</footer>
+
+<script>
+const practicals = [
+[1,"Usage of the Vernier callipers","measurement"],
+[2,"Usage of the Micrometer screw gauge","measurement"],
+[3,"Usage of the Spherometer","measurement"],
+[4,"Usage of the Travelling microscope","measurement"],
+[5,"Parallelogram law of forces","mechanics"],
+[6,"Principle of moments","mechanics"],
+[7,"Relative density using a U tube","mechanics"],
+[8,"Relative density using Hare's apparatus","mechanics"],
+[9,"Density using a weighted test tube","mechanics"],
+[10,"Acceleration due to gravity using a simple pendulum","waves"],
+[11,"Mass and period of oscillation of a helix spring","waves"],
+[12,"Frequency of a tuning fork using a sonometer","waves"],
+[13,"Frequency and vibrating length using a sonometer","waves"],
+[14,"Velocity of sound using a closed resonance tube","waves"],
+[15,"Velocity of sound using a set of tuning forks","waves"],
+[16,"Refractive index of glass using a travelling microscope","waves"],
+[17,"Minimum deviation of a prism","waves"],
+[18,"Refractive index of a prism by critical angle method","waves"],
+[19,"Adjustment of a spectrometer","waves"],
+[20,"Prism angle and refractive index using a spectrometer","waves"],
+[21.1,"Focal length of a convex lens by no-parallax method","waves"],
+[21.2,"Focal length of a concave lens by no-parallax method","waves"],
+[22,"Atmospheric pressure using a quill tube","thermal"],
+[23,"Volume and temperature of a gas at constant pressure","thermal"],
+[24,"Pressure and absolute temperature of a gas","thermal"],
+[25,"Specific heat capacity of a solid","thermal"],
+[26,"Specific heat capacity of a liquid by cooling","thermal"],
+[27,"Specific latent heat of fusion of ice","thermal"],
+[28,"Specific latent heat of vaporization of water","thermal"],
+[29,"Relative humidity using a polished calorimeter","thermal"],
+[30,"Thermal conductivity by Searle's method","thermal"],
+[31,"Internal resistance and EMF of a dry cell","electricity"],
+[32,"Temperature coefficient of resistance using a metre bridge","electricity"],
+[33,"Comparison of EMFs using a potentiometer","electricity"],
+[34,"Internal resistance using a potentiometer","electricity"],
+[35,"I-V curve of a semiconductor diode","electricity"],
+[36,"Transistor transfer characteristics","electricity"],
+[37,"Truth tables of logic gates","electricity"],
+[38,"Young's modulus of a metal wire","matter"],
+[39,"Coefficient of viscosity by capillary flow","matter"],
+[40,"Surface tension using a microscope slide","matter"],
+[41,"Surface tension by capillary rise","matter"],
+[42,"Surface tension by Jaeger's method","matter"]
+];
+
+const sinhalaTitles = {
+1:"වර්නියර් කැලිපරය භාවිතය",
+2:"මයික්‍රෝමීටර් ඉස්කුරුප්පු ආමානය",
+3:"ගෝලමානය භාවිතය",
+4:"චල අන්වීක්ෂය භාවිතය"
+};
+
+let group = "all";
+let sinhala = false;
+
+function render(){
+ const term = document.getElementById("search").value.toLowerCase();
+ const filtered = practicals.filter(p =>
+  (group==="all" || p[2]===group) &&
+  (`${p[0]} ${p[1]} ${sinhalaTitles[p[0]]||""}`).toLowerCase().includes(term)
+ );
+
+ document.getElementById("count").textContent =
+  filtered.length+" Practicals";
+
+ document.getElementById("grid").innerHTML = filtered.map(p => `
+  <article class="card">
+   <div class="number">PRACTICAL ${String(p[0]).padStart(2,"0")}</div>
+   <div class="category">${p[2].toUpperCase()}</div>
+   <h3>${sinhala && sinhalaTitles[p[0]] ? sinhalaTitles[p[0]] : p[1]}</h3>
+   <a class="start" href="experiment.html?id=${p[0]}">
+    ${sinhala ? "පරීක්ෂණය විවෘත කරන්න →" : "OPEN PRACTICAL →"}
+   </a>
+  </article>
+ `).join("");
+}
+
+document.getElementById("search").addEventListener("input",render);
+
+document.querySelectorAll(".filters button").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  group=btn.dataset.group;
+  render();
+ });
+});
+
+document.getElementById("lang").addEventListener("click",()=>{
+ sinhala=!sinhala;
+ document.getElementById("lang").textContent=sinhala?"English":"සිංහල";
+ document.getElementById("heading").textContent=sinhala?"ප්‍රායෝගික පරීක්ෂණ":"Practical Library";
+ document.getElementById("intro").textContent=sinhala?
+ "NIE භෞතික විද්‍යා ප්‍රායෝගික අත්පොත පදනම් කරගත් පරීක්ෂණ තෝරන්න.":
+ "Explore the Sri Lankan A/L Physics practical experiments based on the NIE Practical Handbook.";
+ document.getElementById("search").placeholder=sinhala?"පරීක්ෂණයක් සොයන්න...":"Search practicals or instruments...";
+ render();
+});
+
+render();
+</script>
+</body>
+</html>
