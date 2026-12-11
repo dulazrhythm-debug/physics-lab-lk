@@ -1,623 +1,744 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="si">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#07111f">
-<title>PHYSICS LAB LK - Vernier Callipers</title>
+<title>Vernier Callipers | PHYSICS LAB LK</title>
+
 <style>
 :root{
- --bg:#07111f;--panel:#102137;--line:#29445e;
- --cyan:#42d9f4;--blue:#258fe9;--white:#edf6ff;
- --muted:#9bb1c7;--green:#43d69a;--red:#ff687e;
+  --bg:#07111f;--panel:#102136;--panel2:#142b43;
+  --line:#29445d;--text:#edf6ff;--muted:#9db2c7;
+  --cyan:#42d8f5;--green:#42dfa0;--gold:#ffbd59;--red:#ff7180;
 }
 *{box-sizing:border-box}
 body{
- margin:0;background:linear-gradient(145deg,#07111f,#0c1c30);
- color:var(--white);font-family:Arial,sans-serif;
- min-height:100vh;touch-action:pan-y;
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial,"Noto Sans Sinhala",sans-serif;
 }
 header{
- display:flex;justify-content:space-between;align-items:center;
- padding:15px 18px;border-bottom:1px solid var(--line);gap:10px;
+  padding:15px 18px;background:#091625;border-bottom:1px solid var(--line);
+  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
 }
-.brand{font-size:19px;font-weight:900;letter-spacing:1.5px;color:var(--cyan)}
-.sub{font-size:10px;color:var(--muted);margin-top:4px}
+.brand{font-size:19px;font-weight:800;letter-spacing:1px}
+.brand span{color:var(--cyan)}
+.subbrand{font-size:12px;color:var(--muted);margin-top:4px}
 button,select,input{font:inherit}
 button,select{
- color:var(--white);background:#172d45;
- border:1px solid #385570;border-radius:9px;padding:10px 13px;
+  border:1px solid var(--line);border-radius:10px;
+  background:#172d45;color:var(--text);padding:10px 13px;
 }
-button{cursor:pointer}
-button.active{background:#075b76;border-color:var(--cyan)}
-main{max-width:1050px;margin:auto;padding:15px}
+button{cursor:pointer;transition:background .15s,border-color .15s}
+button:active{transform:scale(.98)}
+button.active{background:#07536a;border-color:var(--cyan)}
+button.primary{background:#087d91;border-color:var(--cyan)}
+button:disabled{opacity:.4}
+main{width:min(1200px,100%);margin:auto;padding:16px}
+.heading{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:12px;flex-wrap:wrap;margin-bottom:14px;
+}
+h1{font-size:21px;margin:0 0 5px}
+.muted{color:var(--muted);font-size:13px}
 .panel{
- background:linear-gradient(145deg,#11243a,#0c1b2c);
- border:1px solid var(--line);border-radius:14px;
- padding:14px;margin-bottom:13px;
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:15px;padding:14px;margin-bottom:13px;
 }
-h2{font-size:17px;margin:0 0 12px}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.controls{display:flex;gap:8px;flex-wrap:wrap}
-.controls button{flex:1;min-width:95px}
-.hint{font-size:12px;color:var(--muted);line-height:1.6}
+.panel-title{
+  font-weight:700;margin-bottom:12px;
+  display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.modes button{min-height:43px}
 .stage{
- background:#081522;border:1px solid #2b435a;
- border-radius:12px;overflow:hidden;
+  background:#081827;border:1px solid #29445d;
+  border-radius:12px;padding:5px;overflow:hidden;
 }
-svg{width:100%;height:auto;display:block;touch-action:pan-y}
-#movingGroup{touch-action:none;cursor:grab}
-#movingGroup.dragging{cursor:grabbing}
-#dragArea{touch-action:none;pointer-events:all;cursor:grab}
-.metal{fill:url(#steel);stroke:#e4f0fa;stroke-width:1.4}
-.darkmetal{fill:url(#darkSteel);stroke:#b6cbdc;stroke-width:1.2}
-.tick{stroke:#e4eff8;stroke-width:1}
-.mainLine{stroke:#e4eff8;stroke-width:1.5}
-.vtick{stroke:#42d9f4;stroke-width:1.5}
-.txt{fill:#e5f2ff;font-size:11px}
-.mini{fill:#9db5ca;font-size:9px}
-.obj{fill:url(#objectGrad);stroke:#ffd18b;stroke-width:1.5}
-.jaw{fill:url(#steel);stroke:#f0f7ff;stroke-width:1.5}
-.glass{fill:#74dfff;fill-opacity:.13;stroke:#8be8ff;stroke-width:3}
-.readings{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
-.reading{background:#091827;border:1px solid #29445e;border-radius:9px;padding:10px 5px;text-align:center;min-width:0}
-.reading span{display:block;font-size:10px;color:var(--muted);margin-bottom:6px}
-.reading strong{font-size:16px;color:var(--cyan);font-variant-numeric:tabular-nums}
-input[type=range]{width:100%;accent-color:var(--cyan)}
-input[type=number]{background:#091827;color:white;border:1px solid #385570;border-radius:9px;padding:11px;min-width:120px;flex:1}
-.status{font-weight:bold;color:var(--green)}
-footer{text-align:center;color:#8198ae;font-size:11px;line-height:1.8;padding:22px 8px}
+svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+#dragZone{cursor:grab;touch-action:none}
+#dragZone:active{cursor:grabbing}
+.hint{font-size:13px;color:var(--muted);line-height:1.8;margin-top:10px}
+.readings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.reading{
+  background:#091a2a;border:1px solid #29445d;border-radius:11px;
+  padding:11px;min-width:0;
+}
+.reading small{font-size:11px;color:var(--muted);line-height:1.5;display:block}
+.reading strong{display:block;font-size:20px;color:var(--cyan);margin-top:6px}
+.reading.total strong{color:var(--green)}
+.formula{
+  margin-top:10px;background:#091a2a;border:1px solid #29445d;
+  border-radius:10px;padding:13px;line-height:1.9;font-size:14px;
+}
+.formula b{color:var(--gold)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.info{
+  background:#091a2a;border:1px solid #29445d;
+  border-radius:10px;padding:12px;font-size:13px;line-height:1.8;
+}
+.info b{color:var(--cyan)}
+.parts{display:flex;flex-wrap:wrap;gap:7px}
+.parts button{font-size:12px;padding:8px 10px}
+.parts button.selected{border-color:var(--gold);background:#49381d}
+.status{font-size:13px;line-height:1.8;color:var(--muted);margin-top:10px}
+.status.good{color:var(--green)}
+.status.bad{color:var(--red)}
+.challenge-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.challenge-controls input{
+  flex:1;min-width:130px;background:#091a2a;color:white;
+  border:1px solid var(--line);border-radius:9px;padding:11px;
+}
+footer{
+  border-top:1px solid var(--line);text-align:center;
+  color:#849bb1;font-size:12px;line-height:1.9;padding:24px 10px;
+}
+[hidden]{display:none!important}
 @media(max-width:650px){
- main{padding:9px}.panel{padding:11px}
- .readings{grid-template-columns:repeat(2,1fr)}
- .reading:last-child{grid-column:span 2}
- header{padding:12px}
- .brand{font-size:16px}
+  main{padding:10px}
+  .panel{padding:11px}
+  h1{font-size:18px}
+  .modes{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .readings{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid2{grid-template-columns:1fr}
 }
 </style>
 </head>
+
 <body>
+
 <header>
- <div>
-  <div class="brand">PHYSICS LAB LK</div>
-  <div class="sub">VIRTUAL PHYSICS PRACTICALS</div>
- </div>
- <button onclick="location.href='index.html'">← Home</button>
+  <div>
+    <div class="brand">PHYSICS <span>LAB LK</span></div>
+    <div class="subbrand">A/L Physics Practical Laboratory</div>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <select id="language">
+      <option value="si">සිංහල</option>
+      <option value="en">English</option>
+    </select>
+    <button id="homeBtn">⌂ Home</button>
+  </div>
 </header>
 
 <main>
- <section class="panel">
-  <div class="row">
-   <div>
-    <h2 id="title">Vernier Callipers</h2>
-    <div class="hint" id="intro">Drag the moving part of the instrument with your finger.</div>
-   </div>
-   <button onclick="toggleLanguage()" id="langBtn">සිංහල</button>
+  <div class="heading">
+    <div>
+      <h1 id="pageTitle">ප්‍රායෝගික 01 – වර්නියර් කැලිපරය</h1>
+      <div class="muted">Vernier Callipers | Interactive Laboratory</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <select id="objectSize">
+        <option value="24">කුඩා වස්තුව</option>
+        <option value="36">විශාල වස්තුව</option>
+      </select>
+      <button id="resetBtn">↻ Reset</button>
+    </div>
   </div>
- </section>
 
- <section class="panel">
-  <h2 id="modeHeading">Measurement mode</h2>
-  <div class="controls">
-   <button id="externalBtn" class="active" onclick="changeMode('external')">External</button>
-   <button id="internalBtn" onclick="changeMode('internal')">Internal</button>
-   <button id="depthBtn" onclick="changeMode('depth')">Depth</button>
-  </div>
- </section>
+  <section class="panel">
+    <div class="panel-title" id="modeTitle">මිනුම් ක්‍රමය තෝරන්න</div>
+    <div class="modes">
+      <button class="active" data-mode="outside" id="outsideBtn">පිටත මිනුම්</button>
+      <button data-mode="inside" id="insideBtn">ඇතුළත මිනුම්</button>
+      <button data-mode="depth" id="depthBtn">ගැඹුර මැනීම</button>
+      <button data-mode="identify" id="identifyBtn">කොටස් හඳුනාගැනීම</button>
+      <button data-mode="learn" id="learnBtn">කියවීම ඉගෙනගන්න</button>
+      <button data-mode="challenge" id="challengeBtn">අභියෝගය</button>
+    </div>
+  </section>
 
- <section class="panel">
-  <h2 id="objectHeading">Select object</h2>
-  <div class="controls">
-   <button id="blockBtn" class="active" onclick="changeObject('block')">Block</button>
-   <button id="cylinderBtn" onclick="changeObject('cylinder')">Cylinder</button>
-   <button id="sphereBtn" onclick="changeObject('sphere')">Sphere</button>
-   <button id="tubeBtn" onclick="changeObject('tube')">Hollow tube</button>
-   <button id="vesselBtn" onclick="changeObject('vessel')">Vessel</button>
-  </div>
-  <div style="height:10px"></div>
-  <div class="controls">
-   <button id="smallBtn" class="active" onclick="changeSize('small')">Small</button>
-   <button id="largeBtn" onclick="changeSize('large')">Large</button>
-  </div>
- </section>
+  <section class="panel">
+    <div class="panel-title">
+      <span id="apparatusTitle">වර්නියර් කැලිපරය – 2D ආකෘතිය</span>
+      <span style="font-size:12px;color:var(--cyan)" id="dragLabel">● ඇදගෙන යන්න</span>
+    </div>
 
- <section class="panel">
-  <div class="row">
-   <h2 id="instrumentHeading">2D Vernier Callipers</h2>
-   <span class="hint">LC = 0.1 mm</span>
-  </div>
-  <div class="stage">
-   <svg id="scene" viewBox="0 0 900 410" aria-label="Interactive two dimensional Vernier callipers">
-    <defs>
-     <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#f8fcff"/>
-      <stop offset=".2" stop-color="#a9bfd1"/>
-      <stop offset=".48" stop-color="#e5eef5"/>
-      <stop offset=".75" stop-color="#829caf"/>
-      <stop offset="1" stop-color="#d4e2ec"/>
-     </linearGradient>
-     <linearGradient id="darkSteel" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#718ba1"/>
-      <stop offset=".5" stop-color="#273f56"/>
-      <stop offset="1" stop-color="#718ba1"/>
-     </linearGradient>
-     <linearGradient id="objectGrad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ffe0a2"/>
-      <stop offset="1" stop-color="#bd793d"/>
-     </linearGradient>
-    </defs>
-    <g id="drawing"></g>
-   </svg>
-  </div>
-  <div style="padding:13px 4px 2px">
-   <label class="hint" id="moveLabel">Move the sliding jaw</label>
-   <input id="fineSlider" type="range" min="0" max="60" step="0.1" value="35">
-   <div class="row hint">
-    <span>0 mm</span><span id="positionText">35.0 mm</span><span>60 mm</span>
-   </div>
-   <p class="hint" id="dragHint">Touch and drag the blue Vernier carriage. You can also use the slider above.</p>
-  </div>
- </section>
+    <div class="stage">
+      <svg id="apparatus" viewBox="0 0 1000 520" aria-label="Vernier Callipers simulation">
+        <defs>
+          <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f5fbff"/>
+            <stop offset=".22" stop-color="#bdced8"/>
+            <stop offset=".5" stop-color="#728c9d"/>
+            <stop offset=".78" stop-color="#dce7ed"/>
+            <stop offset="1" stop-color="#8aa2b1"/>
+          </linearGradient>
+          <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#50d9ee" stop-opacity=".27"/>
+            <stop offset="1" stop-color="#50d9ee" stop-opacity=".07"/>
+          </linearGradient>
+        </defs>
+        <rect width="1000" height="520" fill="#081827"/>
+        <g id="drawing"></g>
+      </svg>
+    </div>
+    <div class="hint" id="dragHint">
+      නිල් පැහැති DRAG අල්ලනය අල්ලා චලන කොටස වමට හෝ දකුණට ඇදගෙන යන්න.
+    </div>
+  </section>
 
- <section class="panel">
-  <h2 id="readingHeading">Measurement readings</h2>
-  <div class="readings">
-   <div class="reading"><span id="mainLabel">Main scale</span><strong id="mainValue">0.0</strong></div>
-   <div class="reading"><span id="vernierLabel">Vernier scale</span><strong id="vernierValue">0.0</strong></div>
-   <div class="reading"><span>Least count</span><strong>0.1</strong></div>
-   <div class="reading"><span id="zeroLabel">Zero error</span><strong>0.0</strong></div>
-   <div class="reading"><span id="finalLabel">Final reading</span><strong id="finalValue">0.0 mm</strong></div>
-  </div>
-  <p class="hint" id="formula">Final reading = Main scale reading + Vernier reading - Zero error</p>
- </section>
+  <section class="panel">
+    <div class="panel-title">
+      <span id="readingTitle">මිනුම් කියවීම</span>
+      <span class="muted">Least Count = 0.1 mm</span>
+    </div>
+    <div class="readings">
+      <div class="reading"><small id="msrLabel">ප්‍රධාන පරිමාණ කියවීම (MSR)</small><strong id="msr">0 mm</strong></div>
+      <div class="reading"><small id="vsrLabel">වර්නියර් කියවීම (VSR)</small><strong id="vsr">0</strong></div>
+      <div class="reading"><small id="lcLabel">අවම මිනුම (LC)</small><strong>0.1 mm</strong></div>
+      <div class="reading total"><small id="totalLabel">මුළු කියවීම</small><strong id="total">0.0 mm</strong></div>
+    </div>
+    <div class="formula" id="formula"></div>
+    <div class="status" id="readStatus"></div>
+  </section>
 
- <section class="panel">
-  <div class="row">
-   <h2 id="challengeHeading">Measurement Challenge</h2>
-   <span class="status" id="challengeStatus">Ready</span>
-  </div>
-  <p class="hint" id="challengeInfo">Measure the object by moving the callipers. Enter your answer below.</p>
-  <div class="row">
-   <input type="number" id="answer" step="0.1" placeholder="Answer in mm">
-   <button onclick="submitAnswer()" id="submitBtn">Submit</button>
-   <button onclick="newChallenge()" id="newBtn">New challenge</button>
-  </div>
-  <p class="hint" id="attemptsText">Attempts remaining: 3</p>
- </section>
+  <section class="panel" id="identifyPanel" hidden>
+    <div class="panel-title">උපකරණයේ කොටස් හඳුනාගන්න</div>
+    <div class="parts">
+      <button data-part="main">ප්‍රධාන පරිමාණය</button>
+      <button data-part="vernier">වර්නියර් පරිමාණය</button>
+      <button data-part="fixed">ස්ථාවර හකු</button>
+      <button data-part="moving">චලන හකු</button>
+      <button data-part="lock">අගුළු ඉස්කුරුප්පුව</button>
+      <button data-part="depth">ගැඹුර මනින දණ්ඩ</button>
+      <button data-part="inside">ඇතුළත හකු</button>
+      <button data-part="outside">පිටත හකු</button>
+    </div>
+    <div class="status" id="partDescription">කොටසක් තෝරන්න.</div>
+  </section>
+
+  <section class="panel" id="learnPanel" hidden>
+    <div class="panel-title">කියවීම ලබාගන්නා ආකාරය</div>
+    <div class="grid2">
+      <div class="info"><b>01. Main Scale Zero</b><br>ප්‍රධාන පරිමාණයේ ශුන්‍ය ලකුණ හඳුනාගන්න.</div>
+      <div class="info"><b>02. Vernier Zero</b><br>වර්නියර් පරිමාණයේ ශුන්‍ය ලකුණ හඳුනාගන්න.</div>
+      <div class="info"><b>03. Main Scale Reading</b><br>වර්නියර් ශුන්‍යයට වහාම වම්පස ඇති ප්‍රධාන පරිමාණ ලකුණ කියවන්න.</div>
+      <div class="info"><b>04. Vernier Reading</b><br>ප්‍රධාන පරිමාණ ඉරක් සමඟ සමපාත වන වර්නියර් ඉරේ අංකය සොයන්න.</div>
+    </div>
+    <div class="formula">
+      Least Count = 1 mm ÷ 10 = 0.1 mm<br>
+      <b>Total Reading = MSR + (VSR × LC)</b>
+    </div>
+  </section>
+
+  <section class="panel" id="challengePanel" hidden>
+    <div class="panel-title">මිනුම් අභියෝගය</div>
+    <div class="status" id="challengeInstructions">
+      වස්තුව මැනීමට කැලිපරය ඇදගෙන යන්න. ඔබ ලබාගත් කියවීම ඇතුළත් කර පරීක්ෂා කරන්න.
+    </div>
+    <div class="challenge-controls">
+      <input id="answerInput" type="number" step="0.1" placeholder="ඔබගේ පිළිතුර (mm)">
+      <button class="primary" id="checkBtn">පරීක්ෂා කරන්න</button>
+      <button id="newChallengeBtn">නව අභියෝගයක්</button>
+    </div>
+    <div class="status" id="challengeStatus"></div>
+    <div class="status" id="attempts">ඉතිරි උත්සාහ: 3</div>
+  </section>
 </main>
 
 <footer>
-Created &amp; Developed by DULEN SATHMIRA<br>
-© 2026 PHYSICS LAB LK. All Rights Reserved.
+  Created &amp; Developed by DULEN SATHMIRA<br>
+  © 2026 PHYSICS LAB LK. All Rights Reserved.
 </footer>
 
 <script>
-const $=id=>document.getElementById(id);
+(() => {
+"use strict";
 
-const BASE=190;
-const PX=5;
-const LC=0.1;
+const $ = id => document.getElementById(id);
+const svg = $("apparatus");
+const drawing = $("drawing");
 
-let mode='external';
-let object='block';
-let size='small';
-let language='en';
-let position=35;
-let zeroError=0;
-
-let challenge=false;
-let challengeTarget=0;
-let attempts=3;
-
-const dimensions={
- block:{small:20.4,large:34.7},
- cylinder:{small:16.6,large:28.3},
- sphere:{small:18.8,large:36.2},
- tube:{small:22.5,large:39.6},
- vessel:{small:24.4,large:42.3}
+const S = {
+  mode:"outside",
+  lang:"si",
+  target:24,
+  position:32,
+  attempts:3,
+  challengeOver:false,
+  selectedPart:"",
+  dragging:false,
+  dragStartX:0,
+  startPosition:0,
+  raf:0
 };
 
-const translations={
- en:{
-  intro:'Drag the moving part of the instrument with your finger.',
-  mode:'Measurement mode',object:'Select object',
-  external:'External',internal:'Internal',depth:'Depth',
-  block:'Block',cylinder:'Cylinder',sphere:'Sphere',
-  tube:'Hollow tube',vessel:'Vessel',
-  small:'Small',large:'Large',
-  move:'Move the sliding jaw',
-  drag:'Touch and drag the blue Vernier carriage. You can also use the slider above.',
-  readings:'Measurement readings',main:'Main scale',
-  vernier:'Vernier scale',zero:'Zero error',final:'Final reading',
-  challenge:'Measurement Challenge',
-  challengeInfo:'Measure the object by moving the callipers. Enter your answer below.',
-  submit:'Submit',new:'New challenge',
-  remaining:'Attempts remaining: ',
-  ready:'Ready',correct:'Correct!',wrong:'Incorrect. Try again.',
-  lost:'Challenge over. Start a new one.',
-  formula:'Final reading = Main scale reading + Vernier reading - Zero error',
-  answer:'Answer in mm'
- },
- si:{
-  intro:'උපකරණයේ චල කොටස ඇඟිල්ලෙන් අල්ලා ඇදගෙන යන්න.',
-  mode:'මිනුම් ක්‍රමය',object:'වස්තුව තෝරන්න',
-  external:'බාහිර මිනුම',internal:'අභ්‍යන්තර මිනුම',depth:'ගැඹුර මැනීම',
-  block:'කුට්ටිය',cylinder:'සිලින්ඩරය',sphere:'ගෝලය',
-  tube:'හිස් නළය',vessel:'භාජනය',
-  small:'කුඩා',large:'විශාල',
-  move:'චල හනුව ගෙනයන්න',
-  drag:'නිල් පැහැති Vernier කොටස ඇඟිල්ලෙන් අල්ලා ඇදගෙන යන්න. ඉහළ slider එකත් භාවිත කළ හැක.',
-  readings:'මිනුම් කියවීම්',main:'ප්‍රධාන පරිමාණය',
-  vernier:'Vernier පරිමාණය',zero:'ශුන්‍ය දෝෂය',final:'අවසාන කියවීම',
-  challenge:'මිනුම් අභියෝගය',
-  challengeInfo:'Caliper එක ගෙනයවා වස්තුව මැන පිළිතුර ඇතුළත් කරන්න.',
-  submit:'පිළිතුර යවන්න',new:'නව අභියෝගයක්',
-  remaining:'ඉතිරි උත්සාහ: ',
-  ready:'සූදානම්',correct:'නිවැරදියි!',wrong:'වැරදියි. නැවත උත්සාහ කරන්න.',
-  lost:'අභියෝගය අවසන්. අලුත් එකක් අරඹන්න.',
-  formula:'අවසාන කියවීම = ප්‍රධාන කියවීම + Vernier කියවීම - ශුන්‍ය දෝෂය',
-  answer:'පිළිතුර mm වලින්'
- }
-};
+const PX = 10;
+const ZERO = 180;
+const MIN = 1;
+const MAX = 55;
 
-function tr(key){return translations[language][key]||key}
-
-function setButtonStates(){
- ['external','internal','depth'].forEach(m=>{
-  $(m+'Btn').classList.toggle('active',mode===m);
- });
- ['block','cylinder','sphere','tube','vessel'].forEach(o=>{
-  $(o+'Btn').classList.toggle('active',object===o);
- });
- $('smallBtn').classList.toggle('active',size==='small');
- $('largeBtn').classList.toggle('active',size==='large');
-}
-
-function changeMode(m){
- mode=m;
- if(m==='internal')object='tube';
- if(m==='depth')object='vessel';
- if(m==='external' && (object==='tube'||object==='vessel'))object='block';
- position=35;
- setButtonStates();
- renderScene();
-}
-function changeObject(o){
- object=o;
- if(o==='tube')mode='internal';
- else if(o==='vessel')mode='depth';
- else mode='external';
- position=35;
- setButtonStates();
- renderScene();
-}
-function changeSize(s){
- size=s;
- setButtonStates();
- renderScene();
-}
-
-function toggleLanguage(){
- language=language==='en'?'si':'en';
- $('langBtn').textContent=language==='en'?'සිංහල':'English';
- $('intro').textContent=tr('intro');
- $('modeHeading').textContent=tr('mode');
- $('objectHeading').textContent=tr('object');
- $('externalBtn').textContent=tr('external');
- $('internalBtn').textContent=tr('internal');
- $('depthBtn').textContent=tr('depth');
- $('blockBtn').textContent=tr('block');
- $('cylinderBtn').textContent=tr('cylinder');
- $('sphereBtn').textContent=tr('sphere');
- $('tubeBtn').textContent=tr('tube');
- $('vesselBtn').textContent=tr('vessel');
- $('smallBtn').textContent=tr('small');
- $('largeBtn').textContent=tr('large');
- $('moveLabel').textContent=tr('move');
- $('dragHint').textContent=tr('drag');
- $('readingHeading').textContent=tr('readings');
- $('mainLabel').textContent=tr('main');
- $('vernierLabel').textContent=tr('vernier');
- $('zeroLabel').textContent=tr('zero');
- $('finalLabel').textContent=tr('final');
- $('formula').textContent=tr('formula');
- $('challengeHeading').textContent=tr('challenge');
- $('challengeInfo').textContent=tr('challengeInfo');
- $('submitBtn').textContent=tr('submit');
- $('newBtn').textContent=tr('new');
- $('answer').placeholder=tr('answer');
- $('attemptsText').textContent=tr('remaining')+attempts;
- setButtonStates();
-}
-
-function line(x1,y1,x2,y2,cls='tick'){
- return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${cls}"/>`;
-}
-function label(x,y,s,cls='txt'){
- return `<text x="${x}" y="${y}" text-anchor="middle" class="${cls}">${s}</text>`;
-}
-
-function drawMainScale(){
- let out='';
- out+=line(BASE,150,BASE+300,150,'mainLine');
- for(let i=0;i<=60;i++){
-  let x=BASE+i*PX;
-  let h=i%10===0?20:i%5===0?14:8;
-  out+=line(x,150,x,150+h);
-  if(i%10===0)out+=label(x,184,String(i),'mini');
- }
- out+=label(BASE+150,125,'MAIN SCALE (mm)','mini');
- return out;
-}
-
-function drawVernier(){
- let out='';
- // 10 vernier divisions occupy 9 main-scale divisions.
- for(let i=0;i<=10;i++){
-  let x=i*PX*0.9;
-  let h=i%5===0?16:10;
-  out+=line(x,0,x,h,'vtick');
-  if(i===0||i===5||i===10){
-   out+=label(x,31,String(i),'mini');
+const words = {
+  si:{
+    outside:"පිටත මිනුම්",inside:"ඇතුළත මිනුම්",depth:"ගැඹුර මැනීම",
+    identify:"කොටස් හඳුනාගැනීම",learn:"කියවීම ඉගෙනගන්න",challenge:"අභියෝගය",
+    drag:"නිල් පැහැති DRAG අල්ලනය අල්ලා චලන කොටස ඇදගෙන යන්න.",
+    msr:"ප්‍රධාන පරිමාණ කියවීම (MSR)",vsr:"වර්නියර් කියවීම (VSR)",
+    total:"මුළු කියවීම",partHint:"කොටසක් තෝරන්න. රූපයේ එම කොටස උද්දීපනය වේ.",
+    outsideHint:"වස්තුව ස්ථාවර හකු සහ චලන හකු අතර තබා එහි පිටත මානය මනින්න.",
+    insideHint:"ඇතුළත හකු විවරය තුළට දමා එහි ඇතුළත මානය මනින්න.",
+    depthHint:"කැලිපරයේ පාදක පාලම භාජනයේ මුඛය මත තබා දණ්ඩ භාජනය තුළට පහළට ගෙන යන්න.",
+    win:"නිවැරදියි! ඔබ අභියෝගය ජයගත්තා.",
+    wrong:"පිළිතුර වැරදියි. නැවත උත්සාහ කරන්න.",
+    lost:"උත්සාහ තුනම අවසන්. LOST!",
+    attempts:"ඉතිරි උත්සාහ: ",
+    answer:"ඔබගේ පිළිතුර (mm)"
+  },
+  en:{
+    outside:"External Measurement",inside:"Internal Measurement",depth:"Depth Measurement",
+    identify:"Identify Parts",learn:"How to Read",challenge:"Challenge",
+    drag:"Touch the blue DRAG handle and move the sliding assembly.",
+    msr:"Main Scale Reading (MSR)",vsr:"Vernier Scale Reading (VSR)",
+    total:"Total Reading",partHint:"Select a part to highlight it.",
+    outsideHint:"Place the object between the fixed and movable jaws.",
+    insideHint:"Place the inside jaws in the opening to measure its internal dimension.",
+    depthHint:"Place the caliper bridge on the vessel rim and lower the rod into the vessel.",
+    win:"Correct! You completed the challenge.",
+    wrong:"Incorrect answer. Try again.",
+    lost:"All three attempts used. LOST!",
+    attempts:"Attempts left: ",
+    answer:"Your answer (mm)"
   }
- }
- out+=line(0,0,45,0,'vtick');
- out+=label(22.5,48,'VERNIER','mini');
- return out;
+};
+const T = key => words[S.lang][key] || key;
+
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function reading(){
+  const n=Math.round(S.position*10)/10;
+  const msr=Math.floor(n+0.000001);
+  const vsr=Math.round((n-msr)*10);
+  return {msr,vsr,total:msr+vsr/10};
 }
-
-function drawExternalObject(){
- let d=dimensions[object][size];
- let w=d*PX;
- let x=BASE;
- let y=240;
- let out='';
- if(object==='block'){
-  out+=`<rect x="${x}" y="${y}" width="${w}" height="65" rx="3" class="obj"/>`;
- }
- if(object==='cylinder'){
-  out+=`<rect x="${x}" y="${y+9}" width="${w}" height="47" class="obj"/>`;
-  out+=`<ellipse cx="${x+w/2}" cy="${y+9}" rx="${w/2}" ry="10" class="obj"/>`;
-  out+=`<ellipse cx="${x+w/2}" cy="${y+56}" rx="${w/2}" ry="10" class="obj"/>`;
- }
- if(object==='sphere'){
-  out+=`<ellipse cx="${x+w/2}" cy="${y+32}" rx="${w/2}" ry="${w/2}" class="obj"/>`;
- }
- return out;
+function scheduleRender(){
+  if(S.raf) return;
+  S.raf=requestAnimationFrame(()=>{
+    S.raf=0;
+    render();
+  });
 }
-
-function drawInternalObject(){
- let d=dimensions.tube[size];
- let w=d*PX;
- let x=BASE+15;
- return `
- <rect x="${x}" y="250" width="${w+40}" height="55" rx="12"
- fill="url(#objectGrad)" stroke="#ffd18b" stroke-width="2"/>
- <rect x="${x+12}" y="250" width="${w+16}" height="55"
- fill="#081522" stroke="#ffd18b" stroke-width="1.5"/>
- <ellipse cx="${x+12}" cy="277" rx="5" ry="27" fill="#081522" stroke="#ffd18b"/>
- <ellipse cx="${x+w+28}" cy="277" rx="5" ry="27" fill="#081522" stroke="#ffd18b"/>
- `;
-}
-
-function drawVessel(){
- let h=dimensions.vessel[size]*3.1;
- let top=230,bottom=top+h;
- return `
- <path d="M520 ${top} L520 ${bottom} L780 ${bottom} L780 ${top}"
- class="glass" fill="none"/>
- <path d="M527 ${top+6} L527 ${bottom-6} L773 ${bottom-6} L773 ${top+6}"
- fill="none" stroke="#b3f1ff" stroke-opacity=".35" stroke-width="1.5"/>
- <path d="M527 ${bottom-14} Q650 ${bottom-25} 773 ${bottom-14}"
- fill="none" stroke="#8be8ff" stroke-width="2"/>
- ${label(650,top-12,'TRANSPARENT VESSEL','mini')}
- `;
-}
-
-function drawFixedJaw(){
- if(mode==='internal'){
-  return `
-   <path d="M${BASE-15} 145 L${BASE-15} 205 L${BASE-5} 205 L${BASE-5} 145Z" class="jaw"/>
-   <path d="M${BASE-15} 205 L${BASE-25} 230 L${BASE-5} 230 L${BASE-5} 205Z" class="jaw"/>
-  `;
- }
- return `
-  <path d="M${BASE-15} 145 L${BASE-15} 300 L${BASE-5} 300 L${BASE-5} 145Z" class="jaw"/>
-  <path d="M${BASE-15} 300 L${BASE+18} 300 L${BASE+18} 310 L${BASE-15} 310Z" class="jaw"/>
- `;
-}
-
-function drawMovingGroup(){
- let out='';
- out+=`
- <g id="movingGroup">
-  <rect x="-15" y="118" width="82" height="57" rx="5" class="metal"/>
-  <rect x="-9" y="124" width="70" height="7" rx="3" class="darkmetal"/>
-  <circle cx="39" cy="143" r="8" fill="#273f56" stroke="#f0f7ff" stroke-width="2"/>
-  <path d="M32 143 L46 143 M39 136 L39 150" stroke="#dceaf5" stroke-width="1.5"/>
-  <rect x="-2" y="135" width="48" height="7" rx="2" class="darkmetal"/>
-  <g transform="translate(0 143)">${drawVernier()}</g>
- `;
- if(mode==='internal'){
-  out+=`
-   <path d="M28 145 L28 205 L38 205 L38 145Z" class="jaw"/>
-   <path d="M28 205 L18 230 L48 230 L38 205Z" class="jaw"/>
-  `;
- }else{
-  out+=`
-   <path d="M28 145 L28 300 L38 300 L38 145Z" class="jaw"/>
-   <path d="M28 300 L-5 300 L-5 310 L28 310Z" class="jaw"/>
-  `;
- }
- if(mode==='depth'){
-  out+=`
-   <rect x="60" y="137" width="105" height="13" rx="3" class="darkmetal"/>
-   <rect x="158" y="143" width="8" height="178" rx="2" class="metal"/>
-   <path d="M154 319 L170 319 L162 331Z" class="metal"/>
-  `;
- }
- // Large invisible touch target is confined to the moving assembly.
- out+=`<rect id="dragArea" x="-22" y="108" width="92" height="218" fill="transparent"/>`;
- out+='</g>';
- return out;
-}
-
-function renderScene(){
- let out='';
- out+=drawMainScale();
- out+=`<rect x="80" y="143" width="660" height="17" rx="3" class="darkmetal"/>`;
- out+=`<rect x="80" y="143" width="660" height="3" fill="#f6fbff" opacity=".6"/>`;
-
- if(mode==='external')out+=drawExternalObject();
- if(mode==='internal')out+=drawInternalObject();
- if(mode==='depth')out+=drawVessel();
-
- out+=drawFixedJaw();
-
- // Fixed body and depth-measuring reference surface
- if(mode==='depth'){
-  out+=`<rect x="180" y="135" width="520" height="10" rx="3" class="metal"/>`;
-  out+=`<path d="M180 145 L180 155 L700 155 L700 145" fill="none" stroke="#e4f0fa"/>`;
- }
- out+=drawMovingGroup();
- $('drawing').innerHTML=out;
- updateMovingPosition();
- attachDrag();
- updateReadings();
-}
-
-function updateMovingPosition(){
- let g=$('movingGroup');
- if(!g)return;
- let dx=position*PX;
- g.setAttribute('transform',`translate(${BASE+dx} 0)`);
- $('fineSlider').value=position;
- $('positionText').textContent=position.toFixed(1)+' mm';
-}
-
-function updateReadings(){
- let whole=Math.floor(position+0.00001);
- let frac=Math.round((position-whole)*10);
- if(frac>=10){whole++;frac=0}
- let vernier=frac*LC;
- let final=whole+vernier-zeroError;
- $('mainValue').textContent=whole.toFixed(1);
- $('vernierValue').textContent=vernier.toFixed(1);
- $('zeroValue') && ($('zeroValue').textContent=zeroError.toFixed(1));
- $('finalValue').textContent=final.toFixed(1)+' mm';
-}
-
 function setPosition(v){
- position=Math.max(0,Math.min(60,Math.round(v*10)/10));
- updateMovingPosition();
- updateReadings();
+  let p=clamp(v,MIN,MAX);
+  if(S.mode==="outside" || S.mode==="challenge") p=Math.max(S.target,p);
+  else p=Math.max(1,p);
+  S.position=Math.round(p*10)/10;
+  scheduleRender();
+}
+function resetPosition(){
+  if(S.mode==="outside" || S.mode==="challenge") S.position=S.target+8;
+  else S.position=Math.max(1,S.target-8);
+  S.position=clamp(S.position,MIN,MAX);
 }
 
-$('fineSlider').addEventListener('input',e=>{
- setPosition(Number(e.target.value));
-});
-
-function attachDrag(){
- const g=$('movingGroup');
- const hit=$('dragArea');
- if(!g||!hit)return;
- let activePointer=null;
- let startX=0;
- let startPosition=0;
-
- function svgX(event){
-  const svg=$('scene');
-  const pt=svg.createSVGPoint();
-  pt.x=event.clientX;pt.y=event.clientY;
-  const matrix=svg.getScreenCTM();
-  if(!matrix)return 0;
-  return pt.matrixTransform(matrix.inverse()).x;
- }
-
- hit.addEventListener('pointerdown',e=>{
-  if(e.pointerType==='mouse'&&e.button!==0)return;
-  activePointer=e.pointerId;
-  startX=svgX(e);
-  startPosition=position;
-  hit.setPointerCapture(e.pointerId);
-  g.classList.add('dragging');
-  e.preventDefault();
- });
-
- hit.addEventListener('pointermove',e=>{
-  if(activePointer!==e.pointerId)return;
-  const now=svgX(e);
-  const change=(now-startX)/PX;
-  setPosition(startPosition+change);
-  e.preventDefault();
- });
-
- function finish(e){
-  if(activePointer!==e.pointerId)return;
-  activePointer=null;
-  g.classList.remove('dragging');
- }
- hit.addEventListener('pointerup',finish);
- hit.addEventListener('pointercancel',finish);
- hit.addEventListener('lostpointercapture',finish);
+function scaleDrawing(){
+  let a=`
+    <rect x="170" y="155" width="730" height="34" rx="4"
+      fill="url(#steel)" stroke="#e8f5fc" stroke-width="1.4"/>
+    <text x="175" y="130" fill="#a9c6d9" font-size="12">MAIN SCALE (mm)</text>
+  `;
+  for(let i=0;i<=70;i++){
+    const x=ZERO+i*PX;
+    const h=i%10===0?19:i%5===0?14:8;
+    a+=`<line x1="${x}" y1="155" x2="${x}" y2="${155+h}"
+      stroke="#183044" stroke-width="${i%5===0?1.7:1}"/>`;
+    if(i%5===0) a+=`<text x="${x}" y="147" text-anchor="middle"
+      fill="#cce0eb" font-size="10">${i/10}</text>`;
+  }
+  return a;
 }
 
-function changeChallengeMode(m){
- mode=m;
- if(m==='internal')object='tube';
- else if(m==='depth')object='vessel';
- else object='block';
+function objectShape(x,y,w,h,label){
+  return `
+    <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5"
+      fill="#bd8750" stroke="#ffe0a8" stroke-width="2"/>
+    <path d="M${x+6} ${y+8} H${x+w-6}" stroke="#f7d6a9" stroke-width="2" opacity=".6"/>
+    <text x="${x+w/2}" y="${y+h/2+5}" text-anchor="middle"
+      fill="#40280f" font-size="13" font-weight="bold">${label}</text>`;
+}
+
+function outsideDrawing(x){
+  const w=S.target*PX;
+  return `
+    <!-- Fixed jaw -->
+    <path d="M170 170 H194 V320 H170 Z" fill="url(#steel)" stroke="#edf8ff"/>
+    <path d="M170 315 H230 V330 H170 Z" fill="url(#steel)" stroke="#edf8ff"/>
+    <!-- Fixed object -->
+    ${objectShape(230,270,w,55,"OBJECT")}
+    <!-- Sliding jaw and carriage move as one assembly -->
+    <g transform="translate(${x},0)">
+      <path d="M-12 155 H110 V198 H-12 Z" fill="url(#steel)" stroke="#f2f9ff"/>
+      <path d="M-7 170 H17 V320 H-7 Z" fill="url(#steel)" stroke="#f2f9ff"/>
+      <path d="M-7 315 H17 V330 H-7 Z" fill="url(#steel)" stroke="#f2f9ff"/>
+      <circle cx="72" cy="176" r="8" fill="#314d62" stroke="#edf8ff" stroke-width="2"/>
+      <path d="M66 176 H78 M72 170 V182" stroke="#edf8ff"/>
+    </g>
+    <text x="175" y="355" fill="#c8dce8" font-size="12">FIXED JAW</text>
+    <text x="${x+20}" y="355" fill="#c8dce8" font-size="12">MOVING JAW</text>
+  `;
+}
+
+function insideDrawing(x){
+  const w=S.target*PX+100;
+  const left=240;
+  return `
+    <!-- Transparent hollow object -->
+    <path d="M${left} 280 V390 H${left+w} V280"
+      fill="url(#glass)" stroke="#5bd9ee" stroke-width="5"/>
+    <path d="M${left+10} 290 V380 H${left+w-10} V290"
+      fill="#0a2537" stroke="#2d8094" stroke-width="2"/>
+    <text x="${left+w/2}" y="345" text-anchor="middle"
+      fill="#b4e8f2" font-size="14">HOLLOW OBJECT</text>
+    <!-- Fixed inside jaw -->
+    <path d="M170 170 H194 V270 H208 V282 H170 Z"
+      fill="url(#steel)" stroke="#eff8ff"/>
+    <!-- Moving inside jaw on the carriage -->
+    <g transform="translate(${x},0)">
+      <path d="M-12 155 H110 V198 H-12 Z" fill="url(#steel)" stroke="#f2f9ff"/>
+      <path d="M-7 170 H17 V270 H30 V282 H-7 Z"
+        fill="url(#steel)" stroke="#f2f9ff"/>
+      <circle cx="72" cy="176" r="8" fill="#314d62" stroke="#edf8ff" stroke-width="2"/>
+    </g>
+    <text x="170" y="310" fill="#c8dce8" font-size="11">INSIDE JAW</text>
+  `;
+}
+
+function depthDrawing(x){
+  // The depth rod is attached to the moving assembly.
+  // Its vertical extension changes with the measured depth.
+  const rodX=x+48;
+  const vesselLeft=300;
+  const vesselRight=780;
+  const rodTop=205;
+  const rodBottom=rodTop+S.position*PX;
+
+  return `
+    <!-- Vessel: wide opening directly below the depth rod -->
+    <path d="M${vesselLeft} 285 V425 Q${vesselLeft} 445 ${vesselLeft+20} 445
+      H${vesselRight-20} Q${vesselRight} 445 ${vesselRight} 425 V285"
+      fill="url(#glass)" stroke="#63d9ed" stroke-width="5"/>
+    <path d="M${vesselLeft+12} 300 V425 H${vesselRight-12} V300"
+      fill="#0b2638" opacity=".75"/>
+    <path d="M${vesselLeft+14} 425 H${vesselRight-14}"
+      stroke="#d9eaf2" stroke-width="5"/>
+    <text x="540" y="470" text-anchor="middle" fill="#b4e8f2"
+      font-size="14">TRANSPARENT VESSEL</text>
+    <text x="540" y="278" text-anchor="middle" fill="#b4e8f2"
+      font-size="12">VESSEL OPENING</text>
+
+    <!-- Main scale and slider bridge rests above the vessel -->
+    <rect x="170" y="155" width="730" height="34" rx="4"
+      fill="url(#steel)" stroke="#e8f5fc" stroke-width="1.4"/>
+    <text x="175" y="130" fill="#a9c6d9" font-size="12">MAIN SCALE</text>
+
+    <!-- Sliding carriage -->
+    <g transform="translate(${x},0)">
+      <rect x="-12" y="150" width="125" height="48" rx="5"
+        fill="url(#steel)" stroke="#f2f9ff" stroke-width="1.5"/>
+      <circle cx="70" cy="174" r="8" fill="#314d62" stroke="#edf8ff" stroke-width="2"/>
+      <path d="M64 174 H76 M70 168 V180" stroke="#edf8ff"/>
+      <!-- Rod guide connected to the carriage -->
+      <rect x="34" y="192" width="28" height="19" rx="3"
+        fill="#9bb4c3" stroke="#eff8ff"/>
+      <!-- Vertical depth rod emerges from moving assembly -->
+      <path d="M${rodX} 205 V${rodBottom}"
+        stroke="#e7f3f9" stroke-width="9" stroke-linecap="round"/>
+      <path d="M${rodX-2} 207 V${rodBottom-3}"
+        stroke="#718fa3" stroke-width="2"/>
+      <path d="M${rodX-9} ${rodBottom} H${rodX+9}"
+        stroke="#f5fbff" stroke-width="5"/>
+      <!-- Drag zone on slider -->
+      <rect id="dragZone" x="8" y="207" width="100" height="38"
+        rx="8" fill="#1684a2" fill-opacity=".3"
+        stroke="#42d8f5" stroke-width="2" stroke-dasharray="5 3"/>
+      <text x="58" y="231" text-anchor="middle" fill="#c5f6ff"
+        font-size="12" font-weight="bold">DRAG ↔</text>
+    </g>
+    <path d="M${rodX} 245 V278" stroke="#42d8f5" stroke-width="2"
+      stroke-dasharray="4 4"/>
+    <text x="${rodX+18}" y="${Math.min(410,rodBottom/2+180)}"
+      fill="#d2e7f2" font-size="12">DEPTH ROD</text>
+    <text x="${rodX}" y="${Math.min(420,rodBottom+20)}"
+      text-anchor="middle" fill="#42dfa0" font-size="11">ROD TIP</text>
+  `;
+}
+
+function vernierDrawing(x){
+  let a=`
+    <g transform="translate(${x},0)">
+      <rect x="-12" y="150" width="125" height="48" rx="4"
+        fill="url(#steel)" stroke="#f2f9ff" stroke-width="1.4"/>
+      <text x="50" y="140" text-anchor="middle" fill="#a9c6d9"
+        font-size="10">VERNIER SCALE</text>
+  `;
+  for(let i=0;i<=10;i++){
+    const vx=i*9;
+    const h=(i===0||i===10)?20:13;
+    a+=`<line x1="${vx}" y1="151" x2="${vx}" y2="${151+h}"
+      stroke="#142b3e" stroke-width="1.5"/>`;
+    if(i<10) a+=`<text x="${vx}" y="145" text-anchor="middle"
+      fill="#203b50" font-size="9">${i}</text>`;
+  }
+  a+=`
+      <line x1="0" y1="148" x2="0" y2="205"
+        stroke="#ffbd59" stroke-width="2.5"/>
+      <circle cx="70" cy="174" r="7" fill="#304b60" stroke="#f1f8fc" stroke-width="2"/>
+      <rect id="dragZone" x="8" y="207" width="100" height="38"
+        rx="8" fill="#1684a2" fill-opacity=".3"
+        stroke="#42d8f5" stroke-width="2" stroke-dasharray="5 3"/>
+      <text x="58" y="231" text-anchor="middle" fill="#c5f6ff"
+        font-size="12" font-weight="bold">DRAG ↔</text>
+    </g>`;
+  return a;
+}
+
+function labelsDrawing(x){
+  const r=reading();
+  const coincidenceX=x+r.vsr*9;
+  const mainX=ZERO+r.msr*PX;
+  return `
+    <path d="M${ZERO} 105 V151" stroke="#ffbd59" stroke-width="2"
+      stroke-dasharray="4 3"/>
+    <text x="${ZERO}" y="96" text-anchor="middle" fill="#ffbd59"
+      font-size="11" font-weight="bold">MAIN SCALE ZERO</text>
+    <path d="M${x} 105 V148" stroke="#42d8f5" stroke-width="2"
+      stroke-dasharray="4 3"/>
+    <text x="${x}" y="85" text-anchor="middle" fill="#42d8f5"
+      font-size="11" font-weight="bold">VERNIER ZERO</text>
+    <path d="M${coincidenceX} 112 V151" stroke="#42dfa0" stroke-width="2"
+      stroke-dasharray="4 3"/>
+    <circle cx="${coincidenceX}" cy="155" r="4" fill="#42dfa0"/>
+    <text x="${coincidenceX}" y="121" text-anchor="middle" fill="#42dfa0"
+      font-size="10">COINCIDING LINE</text>
+    <path d="M${mainX} 193 V215" stroke="#ffbd59" stroke-width="2"/>
+    <text x="${mainX}" y="228" text-anchor="middle"
+      fill="#ffbd59" font-size="11">MSR</text>
+    <text x="25" y="35" fill="#42d8f5" font-size="14" font-weight="bold">
+      LEAST COUNT = 0.1 mm
+    </text>
+    <text x="25" y="57" fill="#a9c6d9" font-size="12">
+      10 Vernier divisions = 9 Main Scale divisions
+    </text>
+  `;
+}
+
+function highlightDrawing(part,x){
+  const map={
+    main:`<rect x="170" y="150" width="730" height="45" rx="4" fill="none" stroke="#ffbd59" stroke-width="4"/>`,
+    vernier:`<rect x="${x-15}" y="145" width="140" height="60" rx="4" fill="none" stroke="#ffbd59" stroke-width="4"/>`,
+    fixed:`<rect x="165" y="165" width="45" height="175" fill="none" stroke="#ffbd59" stroke-width="4"/>`,
+    moving:`<rect x="${x-15}" y="145" width="45" height="195" fill="none" stroke="#ffbd59" stroke-width="4"/>`,
+    lock:`<circle cx="${x+70}" cy="174" r="18" fill="none" stroke="#ffbd59" stroke-width="4"/>`,
+    depth:`<path d="M${x+48} 205 V430" fill="none" stroke="#ffbd59" stroke-width="5" stroke-dasharray="6 4"/>`,
+    inside:`<rect x="160" y="250" width="110" height="55" fill="none" stroke="#ffbd59" stroke-width="4"/>`,
+    outside:`<rect x="160" y="250" width="100" height="95" fill="none" stroke="#ffbd59" stroke-width="4"/>`
+  };
+  return map[part]||"";
+}
+
+function render(){
+  const x=ZERO+S.position*PX;
+  const r=reading();
+  let a=scaleDrawing();
+
+  if(S.mode==="outside"||S.mode==="challenge") a+=outsideDrawing(x);
+  else if(S.mode==="inside") a+=insideDrawing(x);
+  else if(S.mode==="depth") a+=depthDrawing(x);
+  else a+=outsideDrawing(x);
+
+  // Vernier scale is drawn on the same moving carriage.
+  if(S.mode!=="depth") a+=vernierDrawing(x);
+  a+=labelsDrawing(x);
+
+  if(S.selectedPart) a+=highlightDrawing(S.selectedPart,x);
+  drawing.innerHTML=a;
+
+  $("msr").textContent=r.msr+" mm";
+  $("vsr").textContent=r.vsr;
+  $("total").textContent=r.total.toFixed(1)+" mm";
+  $("formula").innerHTML=
+    `<b>Total Reading</b> = MSR + (VSR × LC)<br>`+
+    `= ${r.msr} + (${r.vsr} × 0.1)<br>`+
+    `= <b>${r.total.toFixed(1)} mm</b>`;
+
+  $("readStatus").textContent=
+    `Vernier division coinciding with main scale: ${r.vsr}`;
+
+  $("outsideBtn").textContent=T("outside");
+  $("insideBtn").textContent=T("inside");
+  $("depthBtn").textContent=T("depth");
+  $("identifyBtn").textContent=T("identify");
+  $("learnBtn").textContent=T("learn");
+  $("challengeBtn").textContent=T("challenge");
+  $("msrLabel").textContent=T("msr");
+  $("vsrLabel").textContent=T("vsr");
+  $("totalLabel").textContent=T("total");
+  $("dragHint").textContent=
+    S.mode==="outside"?T("outsideHint")+" "+T("drag"):
+    S.mode==="inside"?T("insideHint")+" "+T("drag"):
+    S.mode==="depth"?T("depthHint")+" "+T("drag"):T("drag");
+
+  $("pageTitle").textContent=S.lang==="si"
+    ?"ප්‍රායෝගික 01 – වර්නියර් කැලිපරය"
+    :"Practical 01 – Vernier Callipers";
+
+  $("apparatusTitle").textContent=S.lang==="si"
+    ?"වර්නියර් කැලිපරය – 2D ආකෘතිය"
+    :"Vernier Callipers – 2D Model";
+
+  $("readingTitle").textContent=S.lang==="si"?"මිනුම් කියවීම":"Measurement Reading";
+  $("dragLabel").textContent=S.lang==="si"?"● ඇදගෙන යන්න":"● DRAG TO MOVE";
+  $("answerInput").placeholder=T("answer");
+  $("checkBtn").textContent=S.lang==="si"?"පරීක්ෂා කරන්න":"Check Answer";
+  $("newChallengeBtn").textContent=S.lang==="si"?"නව අභියෝගයක්":"New Challenge";
+
+  $("objectSize").options[0].text=S.lang==="si"?"කුඩා වස්තුව":"Small object";
+  $("objectSize").options[1].text=S.lang==="si"?"විශාල වස්තුව":"Large object";
+}
+
+function setMode(mode){
+  S.mode=mode;
+  S.selectedPart="";
+  document.querySelectorAll("[data-mode]").forEach(b=>
+    b.classList.toggle("active",b.dataset.mode===mode)
+  );
+  $("identifyPanel").hidden=mode!=="identify";
+  $("learnPanel").hidden=mode!=="learn";
+  $("challengePanel").hidden=mode!=="challenge";
+
+  if(mode==="challenge") newChallenge();
+  else resetPosition();
+  render();
 }
 
 function newChallenge(){
- const types=mode==='internal'?['tube']:
-             mode==='depth'?['vessel']:
-             ['block','cylinder','sphere'];
-
- object=types[Math.floor(Math.random()*types.length)];
- size=Math.random()<0.5?'small':'large';
- challengeTarget=dimensions[object][size];
- position=35;
- attempts=3;
- challenge=true;
- $('answer').value='';
- $('challengeStatus').textContent=tr('ready');
- $('challengeStatus').style.color='var(--green)';
- $('challengeInfo').textContent=tr('challengeInfo');
- $('attemptsText').textContent=tr('remaining')+attempts;
- setButtonStates();
- renderScene();
+  S.target=Math.random()<.5?24:36;
+  S.position=S.target+8;
+  S.attempts=3;
+  S.challengeOver=false;
+  $("answerInput").value="";
+  $("challengeStatus").textContent="";
+  $("challengeStatus").className="status";
+  $("checkBtn").disabled=false;
+  $("attempts").textContent=T("attempts")+S.attempts;
+  render();
 }
 
-function submitAnswer(){
- if(!challenge)return;
- const raw=$('answer').value.trim();
- if(raw==='')return;
- const answer=Number(raw);
- if(Math.abs(answer-challengeTarget)<0.051){
-  $('challengeStatus').textContent=tr('correct');
-  $('challengeStatus').style.color='var(--green)';
-  $('challengeInfo').textContent=language==='en'
-   ?'You measured the object correctly.'
-   :'ඔබ වස්තුව නිවැරදිව මැන ඇත.';
-  challenge=false;
-  return;
- }
- attempts--;
- $('attemptsText').textContent=tr('remaining')+attempts;
- if(attempts<=0){
-  $('challengeStatus').textContent=tr('lost');
-  $('challengeStatus').style.color='var(--red)';
-  challenge=false;
- }else{
-  $('challengeStatus').textContent=tr('wrong');
-  $('challengeStatus').style.color='var(--red)';
- }
+function checkChallenge(){
+  if(S.challengeOver)return;
+  const answer=Number($("answerInput").value);
+  if($("answerInput").value.trim()===""||!Number.isFinite(answer)){
+    $("challengeStatus").textContent=S.lang==="si"
+      ?"පිළිතුර ඇතුළත් කරන්න.":"Enter your answer.";
+    return;
+  }
+  const actual=reading().total;
+  if(Math.abs(answer-actual)<0.051 && Math.abs(actual-S.target)<0.051){
+    $("challengeStatus").textContent=T("win");
+    $("challengeStatus").className="status good";
+    S.challengeOver=true;
+    $("checkBtn").disabled=true;
+    return;
+  }
+  S.attempts--;
+  $("attempts").textContent=T("attempts")+S.attempts;
+  if(S.attempts===0){
+    $("challengeStatus").textContent=T("lost");
+    $("challengeStatus").className="status bad";
+    S.challengeOver=true;
+    $("checkBtn").disabled=true;
+  }else{
+    $("challengeStatus").textContent=T("wrong");
+    $("challengeStatus").className="status bad";
+  }
 }
 
-setButtonStates();
-renderScene();
+const descriptions={
+  main:"ප්‍රධාන පරිමාණය – ස්ථාවර දණ්ඩ මත ඇති මිලිමීටර් පරිමාණය.",
+  vernier:"වර්නියර් පරිමාණය – ප්‍රධාන පරිමාණයට සාපේක්ෂව චලනය වන පරිමාණය.",
+  fixed:"ස්ථාවර හකු – උපකරණයේ ප්‍රධාන කොටසට සම්බන්ධව පවතී.",
+  moving:"චලන හකු – වර්නියර් පරිමාණය සමඟ එකට චලනය වේ.",
+  lock:"අගුළු ඉස්කුරුප්පුව – චලන කොටස රඳවා තැබීමට භාවිත කරයි.",
+  depth:"ගැඹුර මනින දණ්ඩ – භාජනයක හෝ සිදුරක ගැඹුර මැනීමට භාවිත කරයි.",
+  inside:"ඇතුළත හකු – සිදුරක ඇතුළත විෂ්කම්භය මැනීමට භාවිත කරයි.",
+  outside:"පිටත හකු – වස්තුවක පිටත විෂ්කම්භය හෝ පළල මැනීමට භාවිත කරයි."
+};
+
+function choosePart(part){
+  S.selectedPart=part;
+  $("partDescription").textContent=descriptions[part]||"";
+  document.querySelectorAll("[data-part]").forEach(b=>
+    b.classList.toggle("selected",b.dataset.part===part)
+  );
+  render();
+}
+
+/* Drag events are attached once to the SVG.
+   Redrawing the picture does not destroy the active drag. */
+svg.addEventListener("pointerdown",e=>{
+  if(!e.target.closest("#dragZone"))return;
+  if(S.mode==="challenge"&&S.challengeOver)return;
+
+  S.dragging=true;
+  S.dragStartX=e.clientX;
+  S.startPosition=S.position;
+  try{svg.setPointerCapture(e.pointerId)}catch(err){}
+  e.preventDefault();
+});
+
+svg.addEventListener("pointermove",e=>{
+  if(!S.dragging)return;
+  const rect=svg.getBoundingClientRect();
+  const dx=(e.clientX-S.dragStartX)*(1000/rect.width);
+  const dm=dx/PX;
+  setPosition(S.startPosition+dm);
+  e.preventDefault();
+});
+
+function stopDrag(){S.dragging=false}
+svg.addEventListener("pointerup",stopDrag);
+svg.addEventListener("pointercancel",stopDrag);
+svg.addEventListener("lostpointercapture",stopDrag);
+
+$("outsideBtn").addEventListener("click",()=>setMode("outside"));
+$("insideBtn").addEventListener("click",()=>setMode("inside"));
+$("depthBtn").addEventListener("click",()=>setMode("depth"));
+$("identifyBtn").addEventListener("click",()=>setMode("identify"));
+$("learnBtn").addEventListener("click",()=>setMode("learn"));
+$("challengeBtn").addEventListener("click",()=>setMode("challenge"));
+
+$("objectSize").addEventListener("change",e=>{
+  S.target=Number(e.target.value);
+  resetPosition();
+  render();
+});
+
+$("resetBtn").addEventListener("click",()=>{
+  if(S.mode==="challenge")newChallenge();
+  else{resetPosition();render()}
+});
+
+$("newChallengeBtn").addEventListener("click",newChallenge);
+$("checkBtn").addEventListener("click",checkChallenge);
+
+$("language").addEventListener("change",e=>{
+  S.lang=e.target.value;
+  render();
+});
+
+$("homeBtn").addEventListener("click",()=>{
+  window.location.href="index.html";
+});
+
+$("identifyPanel").addEventListener("click",e=>{
+  const b=e.target.closest("[data-part]");
+  if(b)choosePart(b.dataset.part);
+});
+
+S.position=S.target+8;
+render();
+
+})();
 </script>
 </body>
 </html>
