@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1426">
+  <title>PHYSICS LAB LK | Dulen Sathmira</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">⚛</div>
+      <div>
+        <h2>PHYSICS LAB <span>LK</span></h2>
+        <small>VIRTUAL PHYSICS LABORATORY</small>
+      </div>
+    </div>
+    <button id="languageBtn" class="lang-btn">සිංහල</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="tag">A/L PHYSICS LABORATORY</div>
+      <h1>Explore Physics.<br><span>Experiment Yourself.</span></h1>
+      <p id="heroText">Learn physics through interactive virtual experiments.</p>
+    </section>
+
+    <section class="lab-section">
+      <div class="section-heading">
+        <div>
+          <small>EXPERIMENT 01</small>
+          <h2 id="labTitle">Vernier Calipers</h2>
+          <p id="labSubtitle">වර්නියර් කැලිපරය</p>
+        </div>
+        <span class="status">● INTERACTIVE LAB</span>
+      </div>
+
+      <div class="lab-card">
+        <div class="instrument">
+          <div class="instrument-label">VERNIER CALIPERS</div>
+          <div class="caliper-placeholder">
+            <div class="scale-main"></div>
+            <div class="scale-vernier"></div>
+          </div>
+          <p>Virtual instrument preview</p>
+        </div>
+
+        <div class="controls">
+          <label for="slider">Move Vernier Slider</label>
+          <input type="range" id="slider" min="0" max="90" value="35">
+
+          <div class="reading">
+            <small>MEASURED VALUE</small>
+            <h2 id="reading">3.50 <span>mm</span></h2>
+          </div>
+
+          <div class="reading-info">
+            <div>
+              <small>Main Scale</small>
+              <strong id="mainReading">3 mm</strong>
+            </div>
+            <div>
+              <small>Vernier Reading</small>
+              <strong id="vernierReading">0.50 mm</strong>
+            </div>
+          </div>
+
+          <button id="resetBtn" class="reset-btn">↻ Reset Experiment</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="credits">
+      <h3>PHYSICS LAB LK</h3>
+      <p>Created & Developed by</p>
+      <strong>DULEN SATHMIRA</strong>
+      <small>© 2026 PHYSICS LAB LK. All Rights Reserved.</small>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
