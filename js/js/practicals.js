@@ -44,3 +44,9 @@ window.PHYSICS_PRACTICALS = [
   {id:"41", title:"Surface tension of water by capillary rise method", category:"matter"},
   {id:"42", title:"Surface tension of a liquid by Jaeger's method", category:"matter"}
 ];
+
+window.getPhysicsPractical = function(id) {
+  return window.PHYSICS_PRACTICALS.find(
+    practical => practical.id === String(id)
+  ) || null;
+};
