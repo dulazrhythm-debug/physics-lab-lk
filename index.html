@@ -2,312 +2,61 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080d18">
-  <title>PHYSICS LAB LK | Virtual Physics Laboratory</title>
-
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      min-height: 100vh;
-      background: #080d18;
-      color: #f4f7ff;
-      font-family: Arial, sans-serif;
-    }
-
-    header {
-      height: 82px;
-      padding: 0 7%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid #1d293b;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .logo {
-      width: 43px;
-      height: 43px;
-      border-radius: 13px;
-      background: linear-gradient(135deg,#2788ff,#754cff);
-      display: grid;
-      place-items: center;
-      font-size: 25px;
-    }
-
-    .brand h1 {
-      font-size: 18px;
-      letter-spacing: 1.5px;
-    }
-
-    .brand h1 span {
-      color: #4d9dff;
-    }
-
-    .brand small {
-      color: #8290a7;
-      font-size: 9px;
-      letter-spacing: 2px;
-    }
-
-    #languageBtn {
-      background: #142238;
-      border: 1px solid #304765;
-      color: white;
-      padding: 11px 17px;
-      border-radius: 9px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    main {
-      min-height: calc(100vh - 82px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 55px 20px;
-      text-align: center;
-    }
-
-    .hero {
-      max-width: 850px;
-      width: 100%;
-    }
-
-    .tag {
-      display: inline-block;
-      padding: 9px 16px;
-      background: #122442;
-      border: 1px solid #244775;
-      color: #76b5ff;
-      border-radius: 30px;
-      font-size: 11px;
-      letter-spacing: 2px;
-      margin-bottom: 30px;
-    }
-
-    .hero h2 {
-      font-size: clamp(37px, 7vw, 68px);
-      line-height: 1.12;
-      margin-bottom: 22px;
-    }
-
-    .hero h2 span {
-      color: #559dff;
-    }
-
-    .hero p {
-      color: #a8b5c9;
-      font-size: 16px;
-      line-height: 1.9;
-      max-width: 620px;
-      margin: 0 auto 35px;
-    }
-
-    .start-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 13px;
-      min-width: 225px;
-      padding: 18px 30px;
-      background: linear-gradient(110deg,#267bff,#6550e9);
-      border-radius: 12px;
-      color: white;
-      text-decoration: none;
-      font-weight: bold;
-      font-size: 15px;
-      letter-spacing: 1px;
-      box-shadow: 0 10px 35px #246bff35;
-      transition: 0.2s;
-    }
-
-    .start-btn:active {
-      transform: scale(0.97);
-    }
-
-    .features {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 50px;
-    }
-
-    .feature {
-      background: #101a2a;
-      border: 1px solid #202e43;
-      padding: 13px 17px;
-      border-radius: 9px;
-      color: #aebbd0;
-      font-size: 12px;
-    }
-
-    footer {
-      text-align: center;
-      padding: 22px 10px;
-      border-top: 1px solid #1b2738;
-      color: #75839a;
-      font-size: 11px;
-      line-height: 2;
-    }
-
-    footer strong {
-      display: block;
-      color: #8ebeff;
-      letter-spacing: 2px;
-    }
-
-    @media(max-width:500px) {
-      header {
-        padding: 0 5%;
-      }
-
-      .brand h1 {
-        font-size: 15px;
-      }
-
-      .brand small {
-        font-size: 7px;
-      }
-
-      #languageBtn {
-        padding: 9px 11px;
-        font-size: 11px;
-      }
-
-      .hero p {
-        font-size: 14px;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PHYSICS LAB LK</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#07111f;color:#eaf2ff;font-family:Arial,sans-serif}
+header{padding:20px;background:#0d1b2e;border-bottom:1px solid #203650}
+h1{color:#55aaff;margin:0}
+main{width:min(900px,92%);margin:35px auto}
+.panel{background:#101f33;border:1px solid #263c57;border-radius:14px;padding:22px;margin-bottom:18px}
+button,a{display:inline-block;border:0;border-radius:8px;padding:12px 18px;background:#1478d4;color:white;text-decoration:none;font-size:15px}
+#result{margin-top:20px;padding:15px;border-radius:8px;background:#172a40;overflow-wrap:anywhere}
+</style>
 </head>
-
 <body>
 
-  <header>
-    <div class="brand">
-      <div class="logo">⚛</div>
-      <div>
-        <h1>PHYSICS LAB <span>LK</span></h1>
-        <small>VIRTUAL PHYSICS LABORATORY</small>
-      </div>
-    </div>
+<header>
+<h1>PHYSICS LAB LK</h1>
+</header>
 
-    <button id="languageBtn">සිංහල</button>
-  </header>
+<main>
+<section class="panel">
+<h2>Physics Practical Library</h2>
+<p>Welcome to PHYSICS LAB LK.</p>
+<a href="practice.html">Open Practical Library</a>
+</section>
 
-  <main>
-    <section class="hero">
+<section class="panel">
+<h2>System Test</h2>
+<div id="result">Checking practical database...</div>
+</section>
+</main>
 
-      <div class="tag" id="tag">SRI LANKA A/L PHYSICS</div>
+<script src="https://dulazrhythm-debug.github.io/physics-lab-lk/js/js/practicals.js?v=20261211"></script>
 
-      <h2 id="heading">
-        Explore Physics.<br>
-        <span>Experience Science.</span>
-      </h2>
+<script>
+const result = document.getElementById("result");
 
-      <p id="description">
-        Welcome to your virtual physics laboratory.
-        Learn practical experiments, operate scientific
-        instruments and develop your experimental skills
-        through interactive simulations.
-      </p>
+if(window.PHYSICS_PRACTICALS){
+result.innerHTML =
+"Practical data loaded successfully.<br><br>" +
+"Total practicals: " +
+window.PHYSICS_PRACTICALS.length +
+"<br><br>First practical: " +
+window.PHYSICS_PRACTICALS[0].title;
+}else{
+result.textContent =
+"ERROR: Practical database could not be loaded.";
+}
+</script>
 
-      <a href="practice.html" class="start-btn" id="startBtn">
-        START PRACTICE <span>→</span>
-      </a>
-
-      <div class="features">
-        <div class="feature" id="f1">⚗ Interactive Experiments</div>
-        <div class="feature" id="f2">📏 Virtual Instruments</div>
-        <div class="feature" id="f3">📊 Measurements & Graphs</div>
-      </div>
-
-    </section>
-  </main>
-
-  <footer>
-    <div>PHYSICS LAB LK</div>
-    Created & Developed by
-    <strong>DULEN SATHMIRA</strong>
-    © 2026 PHYSICS LAB LK. All Rights Reserved.
-  </footer>
-
-  <script>
-    let currentLanguage = "en";
-
-    const languageBtn = document.getElementById("languageBtn");
-
-    languageBtn.addEventListener("click", () => {
-
-      currentLanguage = currentLanguage === "en" ? "si" : "en";
-
-      if (currentLanguage === "si") {
-
-        document.documentElement.lang = "si";
-        languageBtn.textContent = "English";
-
-        document.getElementById("tag").textContent =
-          "ශ්‍රී ලංකා උසස් පෙළ භෞතික විද්‍යාව";
-
-        document.getElementById("heading").innerHTML =
-          "භෞතික විද්‍යාව හඳුනාගන්න.<br><span>ප්‍රායෝගිකව අත්විඳින්න.</span>";
-
-        document.getElementById("description").textContent =
-          "අපගේ අතථ්‍ය භෞතික විද්‍යාගාරයට සාදරයෙන් පිළිගනිමු. ප්‍රායෝගික පරීක්ෂණ ඉගෙන ගන්න. විද්‍යාත්මක උපකරණ භාවිත කරමින් අන්තර්ක්‍රියාකාරී අත්දැකීමක් ලබාගන්න.";
-
-        document.getElementById("startBtn").innerHTML =
-          "පුහුණුව ආරම්භ කරන්න <span>→</span>";
-
-        document.getElementById("f1").textContent =
-          "⚗ අන්තර්ක්‍රියාකාරී පරීක්ෂණ";
-
-        document.getElementById("f2").textContent =
-          "📏 අතථ්‍ය උපකරණ";
-
-        document.getElementById("f3").textContent =
-          "📊 මිනුම් සහ ප්‍රස්තාර";
-
-      } else {
-
-        document.documentElement.lang = "en";
-        languageBtn.textContent = "සිංහල";
-
-        document.getElementById("tag").textContent =
-          "SRI LANKA A/L PHYSICS";
-
-        document.getElementById("heading").innerHTML =
-          "Explore Physics.<br><span>Experience Science.</span>";
-
-        document.getElementById("description").textContent =
-          "Welcome to your virtual physics laboratory. Learn practical experiments, operate scientific instruments and develop your experimental skills through interactive simulations.";
-
-        document.getElementById("startBtn").innerHTML =
-          "START PRACTICE <span>→</span>";
-
-        document.getElementById("f1").textContent =
-          "⚗ Interactive Experiments";
-
-        document.getElementById("f2").textContent =
-          "📏 Virtual Instruments";
-
-        document.getElementById("f3").textContent =
-          "📊 Measurements & Graphs";
-      }
-    });
-  </script>
+<footer style="text-align:center;padding:25px;color:#8295ad;font-size:12px">
+Created &amp; Developed by DULEN SATHMIRA<br>
+© 2026 PHYSICS LAB LK. All Rights Reserved.
+</footer>
 
 </body>
 </html>
